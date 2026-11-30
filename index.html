@@ -1,0 +1,2302 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Choir Loft</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Choir Loft"><meta name="theme-color" content="#F6F3EE"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><style>body{margin:0}[hidden]{display:none!important}</style><script>window.APP_BUILD={"native":false,"version":"1.5","time":"2026-11-30 21:38","changes":[{"date":"2026-11-30","text":"feat: use Choir Loft on a laptop or iPad from the browser, installable as an app","tags":["v1.5"]},{"date":"2026-11-30","text":"feat: see a member's other assignments in the set by tapping their seat or their badge, across locales","tags":["v1.4"]},{"date":"2026-11-30","text":"feat: transfer a member to another locale from their Edit member window","tags":[]},{"date":"2026-11-30","text":"fix: keep a transferred member's existing seats and seat name, and leave them out of the old locale's new plans","tags":[]},{"date":"2026-11-30","text":"feat: seat another locale's choir in a seat plan, and move members between locales","tags":[]},{"date":"2026-11-30","text":"feat: let a PNK service's HVO reserba stay off the loft","tags":[]},{"date":"2026-11-29","text":"fix: keep the suguan's title, locale and date rows at their full size","tags":[]},{"date":"2026-11-29","text":"feat: list the suguan's services neatly by day, and allow a different suguan title for one print","tags":[]},{"date":"2026-11-29","text":"fix: stop sugo and the column headings being cut off on the pnk suguan","tags":[]},{"date":"2026-11-29","text":"feat: mark members with 3 or more assignments in a set red in the duty summary, with a colour key","tags":[]},{"date":"2026-11-29","text":"feat: share a suguan or duty summary as pictures, one per page, for messenger or telegram","tags":[]},{"date":"2026-11-29","text":"docs: note that the pnk suguan is on legal paper now","tags":[]},{"date":"2026-11-29","text":"feat: preview the suguan and the duty summary before printing or sharing them, and stop headings and sugo being cut off","tags":[]},{"date":"2026-11-29","text":"feat: share the suguan and the duty summary straight as a pdf, without the print screen","tags":[]},{"date":"2026-11-29","text":"fix: show script errors on screen and in the device log instead of leaving a blank page","tags":[]},{"date":"2026-11-29","text":"feat: print every document on legal paper, each suguan service on its own full page with the signatures on the last","tags":[]},{"date":"2026-11-28","text":"feat: print a duty summary of each set, let special services like pasalamat replace the week's regular services, and keep services in date and time order","tags":[]},{"date":"2026-11-28","text":"feat: mark people serving more than once in the same weekday or weekend set, on their seat and in the roster","tags":[]},{"date":"2026-11-28","text":"feat: take a member's photo in the app's own camera, with a circle to frame the face","tags":[]},{"date":"2026-11-28","text":"feat: keep the member filters in view beside the cards and use the whole screen width","tags":[]},{"date":"2026-11-28","text":"feat: filter the members list by choir, voice, kap and tags like organist, hvo, trainee or no photo","tags":[]},{"date":"2026-11-28","text":"feat: list adult services in the left column and pnk services in the right on the home page","tags":["v1.3"]},{"date":"2026-11-28","text":"feat: open a locale's settings from the gear on its own row in the locales menu","tags":["v1.2"]},{"date":"2026-11-28","text":"feat: make the locales menu larger and clearer on a tablet","tags":[]},{"date":"2026-11-28","text":"feat: colour adult and pnk services differently, and choose a light, dark or automatic theme","tags":[]},{"date":"2026-11-28","text":"feat: show which version is running at the top of what's new, and open it from the version label","tags":["v1.1"]},{"date":"2026-11-27","text":"feat: take a member's photo with the camera straight from the member dialog","tags":[]},{"date":"2026-11-27","text":"chore: keep the browser preview setup inside the project","tags":[]},{"date":"2026-11-27","text":"fix: remove the stray \"null\" label under the weekly worship services","tags":[]},{"date":"2026-11-27","text":"feat: show each week's services as a checklist on the home page, set which duties each service has, and make special services by name","tags":[]},{"date":"2026-11-27","text":"feat: seat a member with one tap next to their voice, sort the loft by voice, and let a member be in both the adult choir and pnk","tags":[]},{"date":"2026-11-27","text":"feat: pick a new plan's service by choir, grouped into weekdays and weekends, in dialogs sized for a tablet","tags":[]},{"date":"2026-11-27","text":"feat: use a tablet's whole screen for bigger seats and cards, and let the pnk suguan leave off oras ng pagdating and pansin","tags":[]},{"date":"2026-11-27","text":"feat: plan pnk services in each chapel's own loft, with trainees, unsplit rows and a what's new list","tags":[]},{"date":"2026-11-27","text":"feat: print the suguan with the officers' word formatting and optional prk-grp and kap columns","tags":[]},{"date":"2026-11-26","text":"docs: point to the corrected eco park member list","tags":["v1.0"]},{"date":"2026-11-26","text":"feat: plan each locale's own loft, members and weekly services, and print the suguan","tags":[]},{"date":"2026-11-26","text":"feat: plan the choir loft seating and duties for each worship service, with share, print and backup","tags":[]}]}</script></head><body><!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choir Loft</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#F6F3EE;--panel:#FFFFFF;--panel2:#EFEAE2;--ink:#221D2E;--muted:#6E6880;--line:#E2DBD0;
+  --accent:#4B2E83;--accent-ink:#FFFFFF;--gold:#C9952B;--warn:#D98A00;--ok:#2E8B57;--danger:#C2384B;
+  --adultc:#6A48B8;--pnkc:#168A7E;
+  --vS1:#B3245A;--vS2:#E0708F;--vA:#D98A1E;--vT:#1E9C8F;--vB:#4058C8;--vN:#8C8799;--org:#8A4FD1;--hvo:#3F7A9E;
+  --shadow:0 1px 2px rgba(30,20,50,.08),0 4px 14px rgba(30,20,50,.07);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17141F;--panel:#221E2C;--panel2:#2B2637;--ink:#EEEAF5;--muted:#A39DB3;--line:#3A3446;
+  --accent:#B9A6E8;--accent-ink:#1B1626;--gold:#E5B547;--warn:#F0A830;--ok:#5CC08A;--danger:#F06A7C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;--adultc:#9C80E0;--pnkc:#2BB3A4;
+}}
+:root[data-theme="dark"]{
+  --bg:#17141F;--panel:#221E2C;--panel2:#2B2637;--ink:#EEEAF5;--muted:#A39DB3;--line:#3A3446;
+  --accent:#B9A6E8;--accent-ink:#1B1626;--gold:#E5B547;--warn:#F0A830;--ok:#5CC08A;--danger:#F06A7C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;--adultc:#9C80E0;--pnkc:#2BB3A4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.35 var(--body);-webkit-tap-highlight-color:transparent}
+body{overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:var(--ink)}
+[hidden]{display:none!important}
+
+.view{position:fixed;inset:0;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:52px;border-bottom:1px solid var(--line);background:var(--panel)}
+.bar h1{font:700 20px/1.1 var(--display);margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px;min-height:38px;white-space:nowrap}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--danger)}
+.btn.icon{padding:7px;min-width:38px;justify-content:center}
+.btn svg{width:18px;height:18px;flex:none}
+.scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.locale-btn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:none;border:0;padding:4px 2px;text-align:left}
+.locale-btn b{font:700 20px/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locale-btn svg{width:18px;height:18px;flex:none;color:var(--muted)}
+
+/* ---------- plans list ---------- */
+.plans{max-width:860px;margin:0 auto;padding:14px 16px 24px;display:grid;gap:10px}
+.plans .empty-state{grid-column:1/-1}
+.gsplit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.gcol{display:grid;gap:10px;align-content:start;min-width:0}
+.ghead{margin-top:2px}
+.gname{font:700 13px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--gc);border-bottom:3px solid var(--gc);padding:0 2px 4px}
+.weekbar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.weekbar .wk{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.weekbar .wk b{font:700 18px var(--display)}
+.weekbar .wk small{color:var(--muted);font-size:12.5px}
+.weekbar .grow{flex:1}
+.plan.todo{border-style:dashed;box-shadow:none;background:var(--panel2)}
+.plan.todo .name{color:var(--muted)}
+.slot.organ.off{opacity:.45;border-style:dotted}
+.duty-checks{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+.duty-checks label{display:inline-flex;align-items:center;gap:5px}
+.duty-checks input{width:18px;height:18px;accent-color:var(--accent)}
+.plan{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.plan .what{flex:1;min-width:0;cursor:pointer}
+.plan .name{font:700 17px/1.2 var(--display)}
+.plan .meta{color:var(--muted);font-size:13.5px;margin-top:2px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.need{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+button.tag{border:0;cursor:pointer}
+.empty-state{text-align:center;color:var(--muted);padding:40px 16px}
+.empty-state b{display:block;color:var(--ink);font:700 19px var(--display);margin-bottom:6px}
+.foot{max-width:860px;margin:0 auto;padding:6px 16px 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.foot .grow{flex:1}
+.foot .stale{color:var(--warn);font-weight:700}
+
+/* ---------- seat map ---------- */
+.counts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+.vchip{display:inline-flex;align-items:center;gap:3px;font-weight:700}
+.vchip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.stage{flex:1;min-height:0;display:flex;gap:14px;padding:8px 14px;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.loft-wrap{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
+.loft-grid{--seat:56px;--seatH:calc(var(--seat) * 1.42);--mid:calc(var(--seat) * 1.18);display:grid;column-gap:4px;row-gap:2px;align-items:end;justify-items:center}
+.rowlabel{font:700 10.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:3px 0 1px;align-self:end;justify-self:stretch}
+.aisle{width:100%;height:var(--seatH);border-left:2px dashed var(--line);border-right:2px dashed var(--line);margin:0 auto;max-width:calc(var(--seat) * .5)}
+
+.slot{position:relative;width:var(--seat);height:var(--seatH);border-radius:calc(var(--seat) * .2) calc(var(--seat) * .2) 8px 8px;border:2px dashed var(--line);background:var(--panel2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 2px;touch-action:none;transition:transform .1s,border-color .1s}
+.slot .num{color:var(--muted);font-weight:700;font-size:calc(var(--seat) * .26)}
+.slot.filled{border-style:solid;background:var(--panel);box-shadow:var(--shadow);border-color:var(--vc,var(--line))}
+.slot.organ{width:var(--mid);height:auto;min-height:var(--seatH);align-self:stretch;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel2))}
+.slot.organ.filled{background:color-mix(in srgb,var(--gold) 10%,var(--panel));border-color:var(--gold)}
+.slot.organ .num{font-size:clamp(8px,calc(var(--seat) * .16),12px);letter-spacing:.02em;text-transform:uppercase;color:var(--gold)}
+.slot .ava{width:calc(var(--seat) * .56);height:calc(var(--seat) * .56);font-size:calc(var(--seat) * .2)}
+.slot .nm{font-weight:700;font-size:clamp(9px,calc(var(--seat) * .19),26px);letter-spacing:-.01em;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.slot .vl{font-size:clamp(9px,calc(var(--seat) * .15),20px);font-weight:700;color:var(--vc)}
+.slot.over{transform:scale(1.07);border-color:var(--accent)!important;border-style:solid}
+.slot.picked,.rcard.picked,.mcard.picked{outline:3px solid var(--accent);outline-offset:2px}
+.slot.warn::after,.dslot.warn::after{content:"!";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:var(--warn);color:#fff;font:700 12px/18px var(--body);text-align:center}
+.slot.warn{border-color:var(--warn)!important}
+.slot.sidebad{background:color-mix(in srgb,var(--warn) 14%,var(--panel2))}
+.badges{position:absolute;top:-8px;left:-6px;display:flex;gap:2px}
+.badges span{font:700 9px/1 var(--body);border-radius:6px;padding:3px 4px;color:#fff;white-space:nowrap}
+.b-hvor{background:var(--hvo)}.b-star{background:var(--gold)}.b-multi{background:var(--warn)}
+.rcard{position:relative}
+.rcard .loctag{font:700 9.5px/1.2 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rsep.guest{color:var(--accent);border-right-color:var(--accent)}
+.chip.guest{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msel-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mcard{position:relative}
+.mcard.sel{outline:3px solid var(--accent);outline-offset:-1px}
+.mcard .tick{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;font-weight:800;color:#fff}
+.mcard.sel .tick{background:var(--accent);border-color:var(--accent)}
+.rcard .multi{position:absolute;top:-6px;right:-4px;font:700 9.5px/1 var(--body);border:0;border-radius:6px;padding:3px 5px;color:#fff;background:var(--warn);white-space:nowrap;cursor:pointer}
+.rcard .multi::after{content:"";position:absolute;inset:-12px -8px}
+.hint{flex-wrap:wrap;width:max-content}
+.hchip{font:600 12.5px/1.2 var(--body);border:0;border-radius:8px;padding:5px 8px;background:rgba(255,255,255,.16);color:inherit;white-space:nowrap}
+button.hchip{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.hchip.here{background:transparent;outline:1px solid rgba(255,255,255,.45)}
+.dslot .multi{margin-left:6px;font:700 10px/1 var(--body);border-radius:6px;padding:2px 5px;color:#fff;background:var(--warn);vertical-align:1px}
+.slot.preview{touch-action:auto}
+.b-trainee{background:var(--muted)}
+.wholerow{display:flex;gap:4px;justify-content:center;justify-self:center}
+.rsep{flex:none;align-self:stretch;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font:700 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-right:2px dashed var(--line);padding:0 4px}
+.pnktag{display:inline-block;margin-left:6px;font:700 10px/1.4 var(--body);border-radius:5px;padding:0 5px;color:#fff;background:var(--pnkc);vertical-align:2px}
+.pnktag.adult{background:var(--adultc)}
+/* Adult and PNK services are colour coded: a strip on the left of each card and service row. */
+.grp-adult{--gc:var(--adultc)}.grp-pnk{--gc:var(--pnkc)}
+.plan.grp-adult,.plan.grp-pnk,.rowed.grp-adult,.rowed.grp-pnk{border-left:6px solid var(--gc)}
+.plan.todo.grp-adult,.plan.todo.grp-pnk{border-left-style:solid}
+.msec{grid-column:1/-1;font:700 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.dakos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.log h3{font:700 15px var(--display);margin:14px 0 4px}
+.log h3 small{font:400 12.5px var(--body);color:var(--muted);margin-left:6px}
+.log ul{margin:0;padding-left:18px}
+.log li{margin:3px 0;color:var(--ink)}
+.log li b{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-right:4px}
+
+.duties{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow);width:186px;flex:none}
+.duties h3{margin:0 2px 2px;font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dslot{position:relative;display:flex;align-items:center;gap:8px;border:2px dashed var(--line);border-radius:12px;padding:5px 8px;min-height:50px;background:var(--panel2);touch-action:none;transition:transform .1s}
+.dslot.filled{border-style:solid;background:var(--panel);border-color:var(--dc)}
+.dslot .ava{width:36px;height:36px}
+.dslot .lab{font-size:11px;font-weight:700;color:var(--dc);text-transform:uppercase;letter-spacing:.04em}
+.dslot .who{font-weight:700;font-size:14px;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dslot .who.none{color:var(--muted);font-weight:400}
+.dslot.over{transform:scale(1.04);border-color:var(--accent)!important;border-style:solid}
+.dslot.warn{border-color:var(--warn)!important}
+.dslot.required:not(.filled){border-color:color-mix(in srgb,var(--warn) 60%,var(--line))}
+
+.hint{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 12px;display:flex;gap:8px;align-items:center;font-size:13.5px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.hint .btn{min-height:30px;padding:3px 10px;background:transparent;color:inherit;border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+
+.roster{border-top:1px solid var(--line);background:var(--panel);padding:6px 0 8px}
+.roster.over{background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.rtools{display:flex;gap:6px;align-items:center;padding:0 12px 6px;overflow-x:auto}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap;min-height:30px}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip:disabled{opacity:.45;text-decoration:line-through}
+.search{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 12px;min-height:30px;width:150px;flex:none}
+.rlist{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 2px;touch-action:none;min-height:92px;align-items:stretch;scrollbar-width:thin}
+.rlist .none{color:var(--muted);font-size:13px;align-self:center}
+.rcard{flex:none;width:80px;border:1px solid var(--line);border-top:4px solid var(--vc);border-radius:12px;background:var(--panel);padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--shadow);touch-action:none}
+.rcard.seated{opacity:.45}
+.rcard .ava{width:44px;height:44px}
+.rcard .nm{font-size:12.5px;font-weight:700;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.rcard .vl{font-size:11px;font-weight:700;color:var(--vc)}
+.orgtag{margin-left:4px;font-size:9px;font-weight:700;border-radius:5px;padding:0 3px;color:#fff;background:var(--org);vertical-align:1px}
+
+.ava{border-radius:50%;flex:none;background:var(--vc,var(--vN)) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;overflow:hidden}
+.ava.photo{background-color:var(--panel2)}
+.duty-dots{display:flex;gap:3px}
+.duty-dots span{font-size:9.5px;font-weight:700;border-radius:5px;padding:0 4px;color:#fff}
+.d-org{background:var(--org)}.d-hvo{background:var(--hvo)}
+
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:700;font-size:13px}
+.ghost .ava{width:46px;height:46px}
+
+/* ---------- members ---------- */
+/* Members: the filters stay in view (a strip on top on phones, a side panel on tablets); the cards scroll. */
+.mwrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:14px 16px 24px}
+.mfilters{flex:none;display:flex;gap:14px;align-items:center;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);scrollbar-width:thin}
+.mf-row{display:flex;gap:6px;align-items:center;flex:none}
+.mf-lab{flex:none;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mf-sum{color:var(--muted);font-size:13px;gap:10px;white-space:nowrap}
+.mcard{border:1px solid var(--line);border-top:5px solid var(--vc);background:var(--panel);border-radius:14px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:var(--shadow);text-align:center}
+.mcard .ava{width:64px;height:64px;font-size:22px}
+.mcard .nm{font-weight:700;line-height:1.2}
+.mcard .nick{font-size:12px;color:var(--muted)}
+.mcard .vl{font-size:12.5px;font-weight:700;color:var(--vc)}
+.mcard .grp{font-size:12px;color:var(--muted)}
+
+/* ---------- locale settings ---------- */
+.settings{max-width:900px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.card h2{font:700 17px var(--display);margin:0 0 4px}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.rowed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;background:var(--panel2)}
+.rowed .rn{flex:1 1 150px;min-width:120px}
+.rowed input[type=text],.rowed input[type=time],.rowed input[type=number],.rowed select,.settings input[type=text]{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 9px;min-height:36px;user-select:text;-webkit-user-select:text}
+.rowed input[type=number]{width:56px}
+.step{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--muted)}
+.step b{min-width:24px;text-align:center;color:var(--ink);font-size:15px}
+.step button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-weight:700}
+.rule{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.rule input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.errors{color:var(--danger);font-weight:700;font-size:13.5px;margin:6px 0}
+.preview-box{min-height:120px;border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-top:10px;padding:8px 0;overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- dialogs ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(15,10,25,.45);display:flex;align-items:center;justify-content:center;padding:12px}
+.dlg{background:var(--panel);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:min(560px,100%);max-height:100%;overflow:auto;padding:16px}
+.dlg h2{font:700 19px var(--display);margin:0 0 12px}
+.dlg p{margin:0 0 14px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field>span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.field input[type=text],.field input[type=date],.field input[type=time],.field select{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 11px;min-height:42px;user-select:text;-webkit-user-select:text}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:700}
+.seg button.on{background:var(--vc,var(--accent));border-color:var(--vc,var(--accent));color:#fff}
+.checks{display:flex;gap:16px;flex-wrap:wrap}
+.checks label{display:flex;gap:8px;align-items:center;min-height:40px}
+.checks input{width:20px;height:20px;accent-color:var(--accent)}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.actions .grow{flex:1}
+.mtop{display:flex;gap:14px;align-items:flex-start}
+.mtop .ava{width:88px;height:88px;font-size:30px;cursor:pointer}
+.mtop .fields{flex:1;min-width:0}
+.photo-actions{display:flex;flex-direction:column;align-items:center;gap:6px}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:700;font-size:13px;padding:4px}
+.svc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.svc-groups{max-height:260px;overflow:auto}
+.svc-sec{font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 2px 5px}
+.menu-item{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:11px 10px;text-align:left;font-weight:700}
+.menu-item.on{background:var(--panel2)}
+.menu-item small{font-weight:400;color:var(--muted);margin-left:auto}
+.menu-item .mi{display:flex;flex-direction:column;gap:2px;min-width:0}
+.menu-item .mi small{margin-left:0;font-size:12.5px}
+.menu-item .ico{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--accent)}
+.menu-item.on .ico{background:var(--panel)}
+.menu-item .ico svg{width:19px;height:19px}
+.dlg.menu{width:min(440px,100%)}
+.menu-row{display:flex;align-items:center;gap:6px;border-radius:10px;padding-right:6px}
+.menu-row.on{background:var(--panel2)}
+.menu-row .menu-item{flex:1;min-width:0}
+.menu-row .gear{flex:none;color:var(--muted)}
+.menu-sep{height:1px;background:var(--line);margin:6px 0}
+
+/* phones held sideways: every pixel of height counts */
+/* tablets: bigger cards and duties, two columns of plans */
+@media (min-width:1100px) and (min-height:700px){
+  .plans{max-width:1400px;grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
+  .weekbar .wk b{font-size:22px}
+  .badges{top:-10px;left:-8px;gap:3px}
+  .badges span{font-size:12px;padding:4px 6px;border-radius:7px}
+  .rcard .multi{font-size:11px;padding:3px 6px}
+  .mwrap{flex-direction:row}
+  .mfilters{width:290px;flex-direction:column;align-items:stretch;gap:18px;overflow-x:hidden;overflow-y:auto;padding:18px 16px;border-bottom:0;border-right:1px solid var(--line)}
+  .mf-row{flex-direction:column;align-items:flex-start;gap:8px}
+  .mf-row .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .mf-lab{font-size:12.5px}
+  .mf-sum{order:-1;flex-direction:row;align-items:center;font-size:15px;justify-content:space-between;white-space:normal}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;padding:18px 20px 28px}
+  .duty-checks{font-size:15px}
+  .foot{max-width:1400px}
+  .settings{max-width:1200px}
+  /* the duties go in a strip under the loft, so the seats get the whole width */
+  .stage{padding:12px 20px;gap:14px;flex-direction:column;align-items:stretch}
+  .loft-wrap{min-height:0;height:auto;flex:1 1 0}
+  .rowlabel{font-size:13px}
+  .duties{width:auto;flex-direction:row;align-items:center;padding:8px 10px;gap:10px;align-self:center}
+  .duties .dslot{width:300px}
+  .duties h3{font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);margin:0}
+  .dslot{min-height:68px;padding:6px 10px;gap:10px}
+  .dslot .ava{width:50px;height:50px;font-size:17px}
+  .dslot .lab{font-size:12.5px}
+  .dslot .who{font-size:17px;max-width:160px}
+  .rtools{padding:2px 16px 8px}
+  .chip{font-size:14.5px;min-height:36px;padding:4px 14px}
+  .search{min-height:36px;width:220px}
+  .rlist{min-height:128px;gap:10px;padding:2px 16px 4px}
+  .rcard{width:108px;padding:8px 5px 7px;gap:3px}
+  .rcard .ava{width:62px;height:62px;font-size:21px}
+  .rcard .nm{font-size:14.5px}
+  .rcard .vl{font-size:12.5px}
+  .counts{font-size:15px;gap:10px}
+  .vchip i{width:11px;height:11px}
+  .ghost .ava{width:62px;height:62px}
+  /* dialogs sized for a tablet */
+  .scrim{padding:24px}
+  .dlg{width:min(780px,100%);padding:24px 26px;border-radius:22px;font-size:16.5px}
+  .dlg h2{font-size:24px;margin-bottom:16px}
+  .dlg p{font-size:16px}
+  .field{gap:6px;margin-bottom:16px}
+  .field>span{font-size:14px}
+  .field input[type=text],.field input[type=date],.field input[type=time],.field select{min-height:50px;font-size:17px;padding:10px 14px}
+  .seg button{min-height:48px;padding:8px 16px;font-size:16px}
+  .checks label{min-height:46px;font-size:16px}
+  .checks input{width:24px;height:24px}
+  .dlg .chip{min-height:42px;font-size:15.5px;padding:6px 16px}
+  .svc-groups{max-height:470px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+  .svc-groups>p,.svc-other{grid-column:1/-1}
+  .svc-sec{font-size:12.5px}
+  .actions .btn{min-height:48px;padding:8px 20px;font-size:16px}
+  .menu-item{padding:16px 14px;font-size:19px;gap:14px}
+  .menu-item small{font-size:15px}
+  .menu-item .mi small{font-size:15px}
+  .menu-item .ico{width:46px;height:46px;border-radius:12px}
+  .menu-item .ico svg{width:24px;height:24px}
+  .dlg.menu{width:min(620px,100%)}
+  .menu-row .gear{min-width:52px;min-height:52px}
+  .menu-row .gear svg{width:24px;height:24px}
+  .mtop .ava{width:120px;height:120px;font-size:40px}
+}
+/* An iPad held upright: the duties go under the loft, and the seat map's counts drop to a second line so the
+   title keeps its room. */
+@media (orientation:portrait) and (min-width:700px){
+  .stage{flex-direction:column;align-items:stretch;padding:12px 16px}
+  .loft-wrap{min-height:0;height:auto;flex:1 1 0}
+  .duties{width:auto;flex-direction:row;align-items:center;align-self:center;padding:8px 10px;gap:10px}
+  .duties .dslot{width:230px}
+  .duties h3{writing-mode:vertical-rl;transform:rotate(180deg);margin:0}
+  #vMap .bar{flex-wrap:wrap}
+  #vMap .bar .counts{order:9;flex-basis:100%;justify-content:flex-start;padding:0 4px 2px}
+}
+@media (max-height:480px){
+  .bar{min-height:44px;padding:4px 10px;gap:6px}
+  .bar h1,.locale-btn b{font-size:17px}
+  .btn{min-height:34px;padding:5px 10px}
+  .btn.icon{min-width:34px;padding:5px}
+  .stage{padding:4px 10px;gap:10px}
+  .rowlabel{font-size:9px;padding:2px 0 1px}
+  .duties{padding:6px;gap:4px;width:170px}
+  .duties h3{display:none}
+  .dslot{min-height:38px;padding:2px 6px;gap:6px}
+  .dslot .ava{width:28px;height:28px;font-size:11px}
+  .dslot .lab{font-size:10px}
+  .dslot .who{font-size:13px}
+  .roster{padding:4px 0 4px}
+  .rtools{padding:0 10px 4px}
+  .chip,.search{min-height:28px}
+  .rlist{min-height:78px;gap:6px}
+  .rcard{width:70px;padding:4px 3px 3px}
+  .rcard .ava{width:34px;height:34px;font-size:13px}
+  .rcard .nm{font-size:11.5px}
+  .rcard .vl{font-size:10px}
+}
+.cam{position:fixed;inset:0;z-index:70;background:#000;overflow:hidden}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video.mirror{transform:scaleX(-1)}
+/* The circle: everything outside it is darkened, so the face goes where the photo is cut. */
+.cam-hole{position:absolute;left:50%;top:46%;width:min(62vh,62vw);height:min(62vh,62vw);transform:translate(-50%,-50%);border-radius:50%;
+  border:3px solid #fff;box-shadow:0 0 0 200vmax rgba(0,0,0,.55);pointer-events:none}
+.cam-tip{position:absolute;left:0;right:0;top:calc(46% - min(31vh,31vw) - 46px);text-align:center;color:#fff;font:700 18px var(--body);text-shadow:0 1px 4px #000}
+.cam-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:40px;padding:14px 16px 22px}
+.cam-bar .btn{background:rgba(0,0,0,.45);color:#fff;border-color:rgba(255,255,255,.35);min-width:140px;justify-content:center}
+.cam-shoot{width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);flex:none}
+.cam-shoot:active{background:#fff}
+.pv{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:var(--bg)}
+.pv .bar{flex:none}
+.pv-frame{flex:1;width:100%;border:0;background:#8A8592}
+.sg-days{display:grid;gap:6px}
+.sg-day{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sg-day b{min-width:96px;font-size:14px}
+.sg-pills{display:flex;gap:6px;flex-wrap:wrap}
+.sg-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:4px solid var(--gc);border-radius:8px;padding:3px 9px;font-size:13.5px;font-weight:700;background:var(--panel2)}
+.sg-pill small{font-weight:400;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;box-shadow:var(--shadow);max-width:calc(100% - 32px);font-size:14px}
+</style>
+
+<!-- =============== PLANS =============== -->
+<section class="view" id="vPlans">
+  <div class="bar">
+    <button class="locale-btn" id="localeBtn"><b id="localeName">Choir Loft</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="btn" id="suguanBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Suguan</button>
+    <button class="btn" id="toMembers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.7-.3 4.9 1.3 5.5 4.4"/></svg>Members</button>
+    <button class="btn primary" id="newPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Special service</button>
+  </div>
+  <div class="scroll">
+    <div class="plans" id="planList"></div>
+    <div class="foot">
+      <span id="backupInfo"></span>
+      <button class="btn" id="backupBtn">Back up</button>
+      <button class="btn" id="restoreBtn">Restore</button>
+      <span class="grow"></span>
+      <button class="btn" id="themeBtn" title="Light or dark screen"></button>
+      <button class="btn" id="logBtn">What's new</button>
+      <button class="linkbtn" id="buildInfo" title="What's new"></button>
+    </div>
+  </div>
+</section>
+
+<!-- =============== SEAT MAP =============== -->
+<section class="view" id="vMap" hidden>
+  <div class="bar">
+    <button class="btn icon" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="mapTitle" style="cursor:pointer"></h1>
+    <div class="counts" id="counts"></div>
+    <button class="btn" id="arrangeBtn" title="Sort the people already seated by voice, in the same seats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h10M4 12h7M4 18h4M17 4v16M14 17l3 3 3-3"/></svg>Arrange</button>
+    <button class="btn icon" id="undoBtn" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+    <button class="btn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>Share</button>
+    <button class="btn icon" id="printBtn" aria-label="Print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="hint" id="hint" hidden></div>
+    <div class="loft-wrap" id="loftWrap"></div>
+    <aside class="duties" id="duties"></aside>
+  </div>
+  <div class="roster" id="roster">
+    <div class="rtools" id="rtools"></div>
+    <div class="rlist" id="rlist"></div>
+  </div>
+</section>
+
+<!-- =============== MEMBERS =============== -->
+<section class="view" id="vMembers" hidden>
+  <div class="bar">
+    <button class="btn icon" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="membersTitle">Members</h1>
+    <input class="search" id="mSearch" type="search" placeholder="Search">
+    <span id="mSelBar" class="msel-bar"></span>
+    <button class="btn primary" id="addMember"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+  </div>
+  <div class="mwrap"><aside class="mfilters" id="mfilters"></aside><div class="scroll"><div class="mgrid" id="mgrid"></div></div></div>
+</section>
+
+<!-- =============== LOCALE SETTINGS =============== -->
+<section class="view" id="vLocale" hidden>
+  <div class="bar">
+    <button class="btn icon" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1>Locale settings</h1>
+  </div>
+  <div class="scroll"><div class="settings" id="settings"></div></div>
+</section>
+
+<input type="file" id="photoInput" accept="image/*" hidden>
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="restoreInput" accept=".json,application/json" hidden>
+<div id="modal"></div>
+
+<script src="plan.js"></script>
+<script>
+"use strict";
+// A script error shows on screen (and in the device log) instead of leaving a blank or frozen page.
+const showError = msg => { try { console.error(msg); const t = document.createElement("div"); t.className = "toast";
+  t.style.background = "#C2384B"; t.style.color = "#fff"; t.textContent = "Something went wrong: " + msg; document.body.append(t); setTimeout(() => t.remove(), 8000); } catch (_) {} };
+window.addEventListener("error", e => showError((e.message || "error") + (e.lineno ? " (line " + e.lineno + ")" : "")));
+window.addEventListener("unhandledrejection", e => showError(String((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
+const NATIVE = window.ChoirLoftNative || null;
+const BUILD = window.APP_BUILD || null;
+const FIRST_LOCALE = "Lokal ng Eco Park";   // where data from before locales existed is placed
+const $ = s => document.querySelector(s);
+const VCOLOR = { S1: "var(--vS1)", S2: "var(--vS2)", A: "var(--vA)", T: "var(--vT)", B: "var(--vB)" };
+const VHEX = { S1: "#B3245A", S2: "#E0708F", A: "#D98A1E", T: "#1E9C8F", B: "#4058C8", N: "#8C8799", ORG: "#8A4FD1", HVO: "#3F7A9E", GOLD: "#C9952B" };
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "dataset") Object.assign(el.dataset, v);
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const initials = n => (n || "?").trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "?";
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const dateObj = iso => new Date(iso + "T12:00:00");
+const fmtDate = iso => iso ? dateObj(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "";
+const fmtShort = iso => iso ? dateObj(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : "";
+const fmtTime = t => { if (!t) return ""; const [hh, mm] = t.split(":").map(Number); return ((hh % 12) || 12) + ":" + String(mm).padStart(2, "0") + " " + (hh < 12 ? "AM" : "PM"); };
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+const vcolor = m => (m && VCOLOR[m.voice]) || "var(--vN)";
+const vname = m => (m && Plan.VOICE_NAME[m.voice]) || "No voice";
+
+function toast(msg, ms = 2800) {
+  const t = h("div", { class: "toast" }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+// Tapping into a field that already has text selects it, so typing replaces it.
+document.addEventListener("focusin", e => {
+  const t = e.target;
+  if (t.matches && t.matches("input[type=text],input[type=search],input[type=number]") && t.value) setTimeout(() => { try { t.select(); } catch (_) {} }, 0);
+});
+
+/* ---------------- storage (IndexedDB, on this phone only) ---------------- */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open("choirloft", 2);
+      r.onupgradeneeded = () => {
+        for (const n of ["members", "plans", "meta", "locales"]) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, { keyPath: "id" });
+      };
+      r.onsuccess = () => { DB.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      const t = DB.db.transaction(store, mode);
+      const out = fn(t.objectStore(store));
+      t.oncomplete = () => res(out && out.result);
+      t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error || new Error("Storage full?"));
+    });
+  },
+  all: s => DB.tx(s, "readonly", st => st.getAll()),
+  put: (s, o) => DB.tx(s, "readwrite", st => st.put(o)).catch(e => toast("Could not save: " + e.message)),
+  del: (s, id) => DB.tx(s, "readwrite", st => st.delete(id)),
+  clear: s => DB.tx(s, "readwrite", st => st.clear()),
+  async replaceAll(data) {
+    for (const s of ["locales", "members", "plans"]) await DB.clear(s);
+    for (const l of data.locales) await DB.put("locales", l);
+    for (const m of data.members) await DB.put("members", m);
+    for (const p of data.plans) await DB.put("plans", p);
+  },
+};
+
+const S = { week: 0, locales: [], members: [], plans: [], meta: { id: "meta", lastBackup: null, localeId: null }, view: "plans", plan: null, history: [],
+  filter: "all", showSeated: false, showOthers: false, trail: {}, query: "", mQuery: "", mf: { group: "", voice: "", kap: "", tags: [] }, pick: null, msel: null };
+const byId = () => Object.fromEntries(S.members.map(m => [m.id, m]));
+const loc = () => S.locales.find(l => l.id === S.meta.localeId) || S.locales[0] || null;
+const locMembers = () => S.members.filter(m => loc() && m.localeId === loc().id);
+const locPlans = () => S.plans.filter(p => loc() && p.localeId === loc().id);
+const voiceRank = v => (Plan.VOICES.indexOf(v) + 1) || 9;
+const sortMembers = list => list.slice().sort((a, b) => voiceRank(a.voice) - voiceRank(b.voice) || (a.surname || a.name).localeCompare(b.surname || b.name));
+// Seat-sized names for this locale, recomputed whenever its members change.
+let SHORT = {};
+const shortName = m => SHORT[m.id] || m.nickname || (m.given || m.name || "").split(/\s+/)[0];
+// Visiting groups of a plan: another locale's adult or PNK choir, listed in that plan's roster.
+const locName = id => (S.locales.find(l => l.id === id) || {}).name || "another locale";
+const shortLoc = id => locName(id).replace(/^Lokal ng\s+/i, "");
+const GUEST_GROUP = { adult: "Adults", pnk: "PNK", all: "Adults and PNK" };
+const guestMembers = (p, g) => S.members.filter(m => m.localeId === g.localeId && (g.group === "all" || Plan.inGroup(m, g.group)));
+const allGuests = p => p && p.guests ? [...new Map(p.guests.flatMap(g => guestMembers(p, g)).map(m => [m.id, m])).values()] : [];
+// Seat names are worked out among this locale's members plus anyone else in its plans (visitors, members who
+// moved to another locale), so a transfer never changes the name on an existing seat.
+const refreshNames = () => {
+  const mine = locMembers(), ids = new Set(mine.map(m => m.id)), all = byId(), extra = [];
+  const add = m => { if (m && !ids.has(m.id)) { ids.add(m.id); extra.push(m); } };
+  for (const p of locPlans()) for (const id of Object.values(p.seats || {})) add(all[id]);
+  if (S.view === "map") allGuests(S.plan).forEach(add);
+  SHORT = Plan.shortNames([...mine, ...extra]);
+};
+function serviceOf(p) { const l = S.locales.find(x => x.id === p.localeId); return l && (l.services || []).find(s => s.id === p.serviceId); }
+function dakoOf(p) { const l = S.locales.find(x => x.id === p.localeId); return l && ((l.dakos || []).find(d => d.id === p.dakoId) || null); }
+const newLocale = name => ({ id: uid(), name, dakos: [{ id: uid(), name: "Kapilya", loft: Plan.cloneLoft(Plan.DEFAULT_LOFT) }], services: [],
+  signers: { prepared: { name: "", title: "Pangulo Mang-aawit" }, noted: { name: "", title: "Pastor" } } });
+function autoTitle(date, time, label, group) {
+  if (label) return label;
+  return (date ? Plan.DAY_NAME[dateObj(date).getDay()] + " " : "") + (time ? fmtTime(time) + " " : "") + (group === "pnk" ? "PNK " : "") + "worship service";
+}
+const planTitle = p => p.title || autoTitle(p.date, p.time, (serviceOf(p) || {}).label, Plan.groupOf(p));
+const planWhen = p => fmtDate(p.date) + (p.time ? " · " + fmtTime(p.time) : "");
+
+/* ---------------- avatar ---------------- */
+function avatar(m) {
+  if (!m) return h("div", { class: "ava" });
+  const a = h("div", { class: "ava" + (m.photo ? " photo" : ""), style: "--vc:" + vcolor(m) });
+  if (m.photo) a.style.backgroundImage = "url(" + m.photo + ")";
+  else a.textContent = initials(m.name);
+  return a;
+}
+function dutyDots(m) {
+  if (!m || !m.duties || !(m.duties.organist || m.duties.hvo)) return null;
+  return h("div", { class: "duty-dots" }, m.duties.organist && h("span", { class: "d-org" }, "ORG"), m.duties.hvo && h("span", { class: "d-hvo" }, "HVO"));
+}
+
+/* ---------------- views ---------------- */
+function show(view) {
+  if (view !== "members") S.msel = null;
+  S.view = view;
+  S.pick = null;
+  for (const [id, v] of [["vPlans", "plans"], ["vMap", "map"], ["vMembers", "members"], ["vLocale", "locale"]]) $("#" + id).hidden = view !== v;
+  render();
+}
+function render() {
+  refreshNames();
+  if (S.view === "plans") renderPlans();
+  else if (S.view === "map") renderMap();
+  else if (S.view === "members") renderMembers();
+  else renderLocale();
+}
+
+/* ---------------- locales ---------------- */
+function localeMenu() {
+  const ico = d => h("span", { class: "ico" }, svgIcon(d));
+  const CHURCH = "M12 3v4M10 5h4M6 21V11l6-4 6 4v10M4 21h16M10 21v-4h4v4", GEAR = "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z", PLUS = "M12 5v14M5 12h14";
+  modal(h("div", { class: "dlg menu" },
+    h("h2", {}, "Locales"),
+    // Each locale: tap to open it; its gear opens its settings (chapels and lofts, services, signatures).
+    ...S.locales.map(l => {
+      const go = async view => { S.meta.localeId = l.id; await DB.put("meta", S.meta); closeModal(); show(view); };
+      return h("div", { class: "menu-row" + (l === loc() ? " on" : "") },
+        h("button", { class: "menu-item", onclick: () => go("plans") }, ico(CHURCH),
+          h("span", { class: "mi" }, l.name, h("small", {}, plural(S.members.filter(m => m.localeId === l.id).length, "member") + (l === loc() ? " · open now" : "")))),
+        h("button", { class: "btn icon gear", "aria-label": "Settings for " + l.name, title: "Settings: chapels and lofts, weekly services, signatures", onclick: () => go("locale") }, svgIcon(GEAR)));
+    }),
+    h("div", { class: "menu-sep" }),
+    h("button", { class: "menu-item", onclick: newLocaleDialog }, ico(PLUS),
+      h("span", { class: "mi" }, "New locale", h("small", {}, "Another congregation with its own members and loft")))));
+}
+function newLocaleDialog() {
+  const name = h("input", { type: "text", placeholder: "e.g. Lokal ng Eco Park" });
+  modal(h("div", { class: "dlg" }, h("h2", {}, "New locale"),
+    h("p", {}, "Each locale has its own members, chapels and lofts, weekly services and seat plans."),
+    h("label", { class: "field" }, h("span", {}, "Locale name"), name),
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        if (!name.value.trim()) { toast("Please enter a name."); return; }
+        const l = newLocale(name.value.trim());
+        S.locales.push(l); await DB.put("locales", l);
+        S.meta.localeId = l.id; await DB.put("meta", S.meta);
+        closeModal(); show("locale");
+        toast("Set up the loft and the weekly services for " + l.name + ".", 4000);
+      } }, "Create"))));
+  setTimeout(() => name.focus(), 50);
+}
+
+/* ---------------- plans list ---------------- */
+/** Monday of the week `offset` weeks from this one. */
+function weekStart(offset) { const t = todayISO(); return addDays(t, -((dateObj(t).getDay() + 6) % 7) + 7 * (offset || 0)); }
+const isWeekendDay = iso => [5, 6, 0].includes(dateObj(iso).getDay());
+function planReady(p, members) { const sum = Plan.summary(p.seats, members, p.loft); return sum.complete && sum.filled > 0; }
+/*
+ * Home: the week's checklist. Every weekly service of the locale is a card, weekdays then weekends;
+ * a service without a plan yet shows "Start". Special services (GEM and the like) made with
+ * "Special service" are listed after. ‹ › move a week back or ahead.
+ */
+function renderPlans() {
+  const l = loc();
+  $("#localeName").textContent = l ? l.name : "Choir Loft";
+  const list = $("#planList");
+  list.replaceChildren();
+  const members = byId();
+  const mon = weekStart(S.week), sun = addDays(mon, 6);
+  const byPlan = id => S.plans.find(p => p.id === id);
+  const allUp = l ? Plan.upcomingServices(l, S.plans, mon, 1) : [];
+  const weekPlans = locPlans().filter(p => p.date >= mon && p.date <= sun && !allUp.some(u => u.planId === p.id));
+  // Special services that stand in for the week's weekday or weekend services (e.g. Pasalamat):
+  // the regular services they replace drop off the checklist, unless already started.
+  const stands = weekPlans.filter(p => p.replaces);
+  const replaced = u => !u.planId && stands.some(p => Plan.groupOf(p) === (u.group === "pnk" ? "pnk" : "adult") && (p.replaces === "weekend") === isWeekendDay(u.date));
+  const up = allUp.filter(u => !replaced(u));
+  const special = weekPlans.filter(p => !p.replaces);
+  const byTime = (a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || ""));
+  const total = up.length + stands.length;
+  const ready = up.filter(u => u.planId && planReady(byPlan(u.planId), members)).length + stands.filter(p => planReady(p, members)).length;
+  const range = dateObj(mon).toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " – " + dateObj(sun).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const which = { 0: "This week", 1: "Next week", "-1": "Last week" }[S.week] || (S.week > 0 ? "In " + S.week + " weeks" : -S.week + " weeks ago");
+  const go = n => { S.week = n; renderPlans(); };
+  list.append(h("div", { class: "weekbar" },
+    h("button", { class: "btn icon", "aria-label": "Previous week", onclick: () => go(S.week - 1) }, "‹"),
+    h("div", { class: "wk" }, h("b", {}, range), h("small", {}, which)),
+    h("button", { class: "btn icon", "aria-label": "Next week", onclick: () => go(S.week + 1) }, "›"),
+    S.week !== 0 && h("button", { class: "btn", onclick: () => go(0) }, "This week"),
+    h("span", { class: "grow" }),
+    total ? h("span", { class: "tag " + (ready === total ? "ok" : "need") }, ready + " of " + total + " ready") : null,
+    h("button", { class: "btn", onclick: () => dutySummary(mon) }, "Duty summary"),
+    h("button", { class: "btn", onclick: () => suguanDialog(mon, sun) }, "Print this week's Suguan")));
+
+  if (!locMembers().length && !locPlans().length) list.append(h("div", { class: "empty-state" }, h("b", {}, "Start by adding your members"),
+    "Open Members, add each choir member, then set the weekly services in Locale settings. A choir from another locale can sing here too: make a seat plan, then tap “+ Other locale” in its roster."));
+  else if (!(l.services || []).length) list.append(h("div", { class: "empty-state" }, h("b", {}, "No weekly services yet"),
+    "Add the locale's weekly worship services; each week they appear here as a checklist. ", h("button", { class: "btn", onclick: () => show("locale") }, "Open Locale settings")));
+
+  // Adult services in the left column, PNK in the right, in every section (when the locale has PNK at all).
+  const hasPnk = up.some(u => u.group === "pnk") || weekPlans.some(p => Plan.groupOf(p) === "pnk");
+  if (hasPnk && (up.length || special.length)) list.append(h("div", { class: "gsplit ghead" },
+    h("div", { class: "gname grp-adult" }, "Adult choir"), h("div", { class: "gname grp-pnk" }, "PNK · Pagsamba ng Kabataan")));
+  const section = (name, items) => {   // items: [{ group, when, el }], shown in date and time order
+    if (!items.length) return;
+    items.sort((a, b) => a.when.localeCompare(b.when));
+    list.append(h("div", { class: "msec" }, name));
+    if (!hasPnk) { items.forEach(i => list.append(i.el)); return; }
+    const col = g => h("div", { class: "gcol" }, ...items.filter(i => i.group === g).map(i => i.el));
+    list.append(h("div", { class: "gsplit" }, col("adult"), col("pnk")));
+  };
+  for (const [weekend, name] of [[false, "Weekdays"], [true, "Weekends"]])
+    section(name, [
+      ...up.filter(u => isWeekendDay(u.date) === weekend).map(u => ({ group: u.group === "pnk" ? "pnk" : "adult", when: u.date + u.time,
+        el: u.planId ? planCard(byPlan(u.planId), members, false) : todoCard(u) })),
+      ...stands.filter(p => (p.replaces === "weekend") === weekend).map(p => ({ group: Plan.groupOf(p), when: p.date + (p.time || ""), el: planCard(p, members, true) }))]);
+  section("Special services", special.map(p => ({ group: Plan.groupOf(p), when: p.date + (p.time || ""), el: planCard(p, members, true) })));
+  const lb = S.meta.lastBackup;
+  const stale = (S.members.length || S.plans.length) && (!lb || Date.now() - lb > 30 * 864e5);
+  $("#backupInfo").replaceChildren(h("span", { class: stale ? "stale" : "" }, "Last backup: " + (lb ? new Date(lb).toLocaleDateString() : "never")));
+  $("#buildInfo").textContent = versionText();
+}
+const dakoLabel = id => { const l = loc(); return l && l.dakos.length > 1 ? ((l.dakos.find(d => d.id === id) || {}).name || "") + " · " : ""; };
+function planCard(p, members, isSpecial) {
+  const sum = Plan.summary(p.seats, members, p.loft);
+  const need = sum.missing.map(s => Plan.layout(p.loft).label[s]);
+  const G = Plan.groupOf(p);
+  return h("div", { class: "plan grp-" + G },
+    h("div", { class: "what", onclick: () => openPlan(p.id) },
+      h("div", { class: "name" }, planTitle(p), h("span", { class: "pnktag" + (G === "pnk" ? "" : " adult") }, G === "pnk" ? "PNK" : "Adult"),
+        p.replaces ? h("span", { class: "pnktag", style: "background:var(--gold)", title: "Replaces this week's regular " + (p.replaces === "weekend" ? "weekend" : "weekday") + " services" }, "Replaces " + p.replaces) : null),
+      h("div", { class: "meta" }, fmtShort(p.date) + (p.time ? " · " + fmtTime(p.time) : ""), " · ", dakoLabel(p.dakoId), sum.filled + "/" + sum.seats + " singers", " · ",
+        !sum.filled ? h("span", { class: "tag need" }, "No singers yet")
+          : sum.complete ? h("span", { class: "tag ok" }, "Ready")
+          : h("span", { class: "tag need" }, "Needs " + need.join(", ")),
+        sum.sides.length ? [" ", h("span", { class: "tag need" }, "Side rule")] : null)),
+    isSpecial && h("button", { class: "btn", onclick: () => duplicateDialog(p) }, "Duplicate"),
+    h("button", { class: "btn icon", "aria-label": "Edit", onclick: () => editPlanDialog(p) }, svgIcon("M4 20h4L19 9l-4-4L4 16v4z")),
+    h("button", { class: "btn icon danger", "aria-label": "Delete", onclick: () => deletePlan(p) }, svgIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3")));
+}
+function todoCard(u) {
+  const G = u.group === "pnk" ? "pnk" : "adult";
+  return h("div", { class: "plan todo grp-" + G },
+    h("div", { class: "what", onclick: () => startService(u) },
+      h("div", { class: "name" }, autoTitle(u.date, u.time, u.label, u.group), h("span", { class: "pnktag" + (G === "pnk" ? "" : " adult") }, G === "pnk" ? "PNK" : "Adult")),
+      h("div", { class: "meta" }, fmtShort(u.date) + " · " + fmtTime(u.time) + " · " + dakoLabel(u.dakoId) + "Not started")),
+    h("button", { class: "btn primary", onclick: () => startService(u) }, "Start"));
+}
+/** Starts a weekly service's plan from the latest earlier plan of the same service (Undo empties it). */
+async function startService(u) {
+  const l = loc();
+  const dakoId = l.dakos.some(d => d.id === u.dakoId) ? u.dakoId : l.dakos[0].id;
+  const loft = Plan.loftFor(l, dakoId, u.group, u.duties);
+  const last = lastPlanFor({ serviceId: u.serviceId }, u.date);
+  const carried = carrySeats(last, loft);
+  const guests = last && last.guests ? last.guests.slice() : [];
+  const welcome = new Set(guests.flatMap(g => guestMembers(null, g)).map(m => m.id)), all = byId();
+  const gone = [...new Set(Object.values(carried.seats))].filter(id => id != null && all[id] && all[id].localeId !== l.id && !welcome.has(id));
+  for (const id of gone) carried.seats = Plan.removeMember(carried.seats, id, loft);
+  carried.movers = carried.movers.filter(id => !gone.includes(id));
+  const p = { id: uid(), localeId: l.id, serviceId: u.serviceId, dakoId, date: u.date, time: u.time || "", title: "",
+    loft, seats: carried.seats, movers: carried.movers, guests, updated: Date.now() };
+  S.plans.push(p); await DB.put("plans", p);
+  openPlan(p.id);
+  if (last && Plan.layout(loft).all.some(k => p.seats[k] != null)) {
+    S.history = [{ seats: Plan.emptySeats(loft), movers: [] }];
+    $("#undoBtn").disabled = false;
+    toast("Started from " + fmtShort(last.date) + "'s seats" + (gone.length ? " (without " + gone.map(id => all[id].name).join(", ") + ", now in " + locName(all[gone[0]].localeId) + ")" : "") + ". Undo empties the loft.", 5500);
+  }
+}
+function svgIcon(d) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "2");
+  s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); s.append(p);
+  return s;
+}
+
+/** Copies the seats that also exist in the new loft (a redesigned loft may have fewer seats). */
+function carrySeats(fromPlan, loft) {
+  const seats = Plan.emptySeats(loft);
+  if (!fromPlan) return { seats, movers: [] };
+  for (const k in seats) if (fromPlan.seats[k] !== undefined) seats[k] = fromPlan.seats[k];
+  // removeMember of nobody re-checks that the HVO reserba is still seated in the new loft.
+  return { seats: Plan.removeMember(seats, null, loft), movers: (fromPlan.movers || []).slice() };
+}
+/** The latest plan of the same weekly service, or for a free date the latest of the same chapel and choir. */
+const lastPlanFor = (s, before) => locPlans().filter(p => (s.serviceId ? p.serviceId === s.serviceId : p.dakoId === s.dakoId && Plan.groupOf(p) === s.group) && (!before || p.date < before))
+  .sort((a, b) => ((b.date || "") + (b.time || "")).localeCompare((a.date || "") + (a.time || "")))[0] || null;
+
+/** Checkboxes for a service's duties: HVO (with its reserba), Organist, Organist reserba. */
+function dutyChecks(d, onchange) {
+  const box = (key, lab) => { const c = h("input", { type: "checkbox", checked: !!d[key] });
+    c.addEventListener("change", () => { d[key] = c.checked; if (key === "org" && !c.checked) d.orgRes = false; if (key === "orgRes" && c.checked) d.org = true; onchange && onchange(); });
+    return h("label", { title: key === "hvo" ? "Hymn video operator and the HVO reserba" : "" }, c, lab); };
+  return h("span", { class: "duty-checks" }, box("hvo", "HVO"), box("org", "Organist"), box("orgRes", "Organist reserba"));
+}
+/* A worship service outside the weekly schedule (GEM, Pamamahayag, …). Weekly services start from the home checklist. */
+function newPlanDialog() {
+  const l = loc();
+  if (!l) return;
+  const name = h("input", { type: "text", placeholder: "e.g. GEM (Grand Evangelical Mission), Pamamahayag" });
+  const date = h("input", { type: "date", value: todayISO() });
+  const time = h("input", { type: "time", value: "" });
+  const dakoSel = h("select", {}, ...l.dakos.map(d => h("option", { value: d.id }, d.name)));
+  let grp = S.meta.newPlanGroup === "pnk" ? "pnk" : "adult";
+  let duties = Plan.defaultDuties(grp);
+  const grpSeg = h("div", { class: "seg" });
+  const dutyBox = h("div");
+  const copy = h("input", { type: "checkbox" });
+  const copyLabel = h("span");
+  const copyRow = h("div", { class: "checks", style: "margin-bottom:10px" }, h("label", {}, copy, copyLabel));
+  const repl = h("input", { type: "checkbox" });
+  function draw() {
+    grpSeg.replaceChildren(...Object.keys(Plan.GROUPS).map(k => h("button", { class: grp === k ? "on" : "", onclick: () => {
+      grp = k; duties = Plan.defaultDuties(k); S.meta.newPlanGroup = k; DB.put("meta", S.meta); draw(); } }, k === "pnk" ? "PNK" : "Adult choir")));
+    dutyBox.replaceChildren(dutyChecks(duties, draw));
+    const last = lastPlanFor({ serviceId: null, dakoId: dakoSel.value, group: grp });
+    copyRow.hidden = !last;
+    if (last) copyLabel.textContent = "Copy seats from " + planTitle(last) + ", " + fmtShort(last.date);
+  }
+  dakoSel.addEventListener("change", draw);
+  draw();
+  modal(h("div", { class: "dlg" },
+    h("h2", {}, "Special worship service"),
+    h("p", {}, "For services outside the weekly schedule. The weekly services are on the home page's checklist."),
+    h("label", { class: "field" }, h("span", {}, "Name"), name),
+    h("div", { class: "two" }, h("label", { class: "field" }, h("span", {}, "Date"), date), h("label", { class: "field" }, h("span", {}, "Time"), time)),
+    h("div", { class: "two" }, h("div", { class: "field" }, h("span", {}, "Choir"), grpSeg),
+      h("label", { class: "field", hidden: l.dakos.length < 2 }, h("span", {}, "Chapel (Dako)"), dakoSel)),
+    h("div", { class: "field" }, h("span", {}, "Duties"), dutyBox),
+    h("div", { class: "checks", style: "margin-bottom:6px" }, h("label", {}, repl, "Replaces this week's regular services (for this choir, on the same weekday or weekend)")),
+    copyRow,
+    h("div", { class: "actions" },
+      h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        if (!name.value.trim()) { toast("Name the service, e.g. GEM."); name.focus(); return; }
+        if (!date.value) { toast("Choose a date."); return; }
+        const loft = Plan.loftFor(l, dakoSel.value, grp, duties);
+        const carried = carrySeats(copy.checked && !copyRow.hidden ? lastPlanFor({ serviceId: null, dakoId: dakoSel.value, group: grp }) : null, loft);
+        const p = { id: uid(), localeId: l.id, serviceId: null, dakoId: dakoSel.value, date: date.value, time: time.value || "", title: name.value.trim(),
+          replaces: repl.checked ? (isWeekendDay(date.value) ? "weekend" : "weekdays") : null,
+          loft, seats: carried.seats, movers: carried.movers, updated: Date.now() };
+        S.plans.push(p); await DB.put("plans", p);
+        closeModal(); openPlan(p.id);
+      } }, "Create"))));
+  setTimeout(() => name.focus(), 50);
+}
+function duplicateDialog(src) {
+  const date = h("input", { type: "date", value: addDays(src.date || todayISO(), 7) });
+  const time = h("input", { type: "time", value: src.time || "" });
+  modal(h("div", { class: "dlg" }, h("h2", {}, "Duplicate plan"),
+    h("p", {}, "Starts with the same seats and duties as “" + planTitle(src) + "”, " + fmtShort(src.date) + "."),
+    h("div", { class: "two" }, h("label", { class: "field" }, h("span", {}, "Date"), date), h("label", { class: "field" }, h("span", {}, "Time"), time)),
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        const p = Object.assign(JSON.parse(JSON.stringify(src)), { id: uid(), date: date.value, time: time.value, updated: Date.now() });
+        S.plans.push(p); await DB.put("plans", p);
+        closeModal(); openPlan(p.id);
+      } }, "Create"))));
+}
+function editPlanDialog(p) {
+  const date = h("input", { type: "date", value: p.date });
+  const time = h("input", { type: "time", value: p.time || "" });
+  const title = h("input", { type: "text", value: p.title || "", placeholder: autoTitle(p.date, p.time, (serviceOf(p) || {}).label, Plan.groupOf(p)) + " (optional)" });
+  const duties = Object.assign(Plan.defaultDuties(Plan.groupOf(p)), p.loft.duties || {});
+  const dutyBox = h("div");
+  const repl = h("input", { type: "checkbox", checked: !!p.replaces });
+  const drawDuties = () => dutyBox.replaceChildren(dutyChecks(duties, drawDuties));
+  drawDuties();
+  modal(h("div", { class: "dlg" }, h("h2", {}, "Edit plan"),
+    h("div", { class: "two" }, h("label", { class: "field" }, h("span", {}, "Date"), date), h("label", { class: "field" }, h("span", {}, "Time"), time)),
+    h("label", { class: "field" }, h("span", {}, "Title"), title),
+    h("div", { class: "field" }, h("span", {}, "Duties in this service"), dutyBox),
+    !p.serviceId && h("div", { class: "checks", style: "margin-bottom:6px" }, h("label", {}, repl, "Replaces this week's regular services (for this choir, on the same weekday or weekend)")),
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        if (JSON.stringify(duties) !== JSON.stringify(Object.assign(Plan.defaultDuties(Plan.groupOf(p)), p.loft.duties || {}))) {
+          // Duties switched off lose their person; the loft seats stay.
+          const loft = Object.assign(Plan.cloneLoft(p.loft), { duties });
+          const carried = carrySeats(p, loft);
+          Object.assign(p, { loft, seats: carried.seats });
+        }
+        Object.assign(p, { date: date.value, time: time.value, title: title.value.trim(), updated: Date.now() });
+        if (!p.serviceId) p.replaces = repl.checked ? (isWeekendDay(p.date) ? "weekend" : "weekdays") : null;
+        await DB.put("plans", p); closeModal(); render();
+      } }, "Save"))));
+}
+async function deletePlan(p) {
+  if (!(await confirmBox("Delete “" + planTitle(p) + "”?", "This seat plan (" + planWhen(p) + ") will be removed from this phone. Members are not affected.", "Delete"))) return;
+  S.plans = S.plans.filter(x => x !== p);
+  await DB.del("plans", p.id);
+  render();
+}
+function openPlan(id) {
+  S.plan = S.plans.find(p => p.id === id);
+  S.plan.seats = Object.assign(Plan.emptySeats(S.plan.loft), S.plan.seats);
+  S.trail = {};
+  if (!S.plan.movers) S.plan.movers = [];
+  S.history = [];
+  show("map");
+}
+
+/* ---------------- the loft grid (seat map, designer preview) ---------------- */
+/**
+ * Draws a loft design as a grid: left seats hug the middle from the left, right seats from the
+ * right, the middle column is the aisle or the organ (one cell spanning every organ row).
+ * `cell(slotId)` makes each seat; row labels sit above each row.
+ */
+/** Seat widths the loft needs across: split rows (left + middle + right) or the longest unsplit row. */
+function loftUnits(L) {
+  const midW = L.hasSplit ? 1.18 : 0;
+  const split = L.maxLeft + L.maxRight + midW;
+  return { midW, split, cols: Math.max(split, L.maxWhole), seatsAcross: Math.max(L.maxLeft + L.maxRight, L.maxWhole) };
+}
+function loftGrid(loft, cell) {
+  const L = Plan.layout(loft), U = loftUnits(L);
+  // Column 1 and the last are padding, so an unsplit row longer than the split rows still fits.
+  const pad = "calc(var(--seat) * " + Math.max(0, (U.cols - U.split) / 2).toFixed(3) + ")";
+  const mid = L.maxLeft + 2;
+  const g = h("div", { class: "loft-grid" });
+  g.style.gridTemplateColumns = [pad, ...Array(L.maxLeft).fill("var(--seat)"), L.hasSplit ? "var(--mid)" : "0px", ...Array(L.maxRight).fill("var(--seat)"), pad].join(" ");
+  const place = (el, row, col) => { el.style.gridRow = row; el.style.gridColumn = col; g.append(el); };
+  L.rows.forEach((r, i) => {
+    const labelRow = 2 * i + 1, seatRow = 2 * i + 2;
+    const underOrgan = L.organ && i > L.organ.from && i <= L.organ.to;
+    place(h("div", { class: "rowlabel" }, r.name), labelRow, underOrgan ? "1 / " + mid : "1 / -1");
+    if (r.whole.length) { place(h("div", { class: "wholerow" }, r.whole.map(cell)), seatRow, "1 / -1"); return; }
+    r.left.forEach((id, k) => place(cell(id), seatRow, mid - r.left.length + k));
+    r.right.forEach((id, k) => place(cell(id), seatRow, mid + 1 + k));
+    if (r.middle === "aisle") place(h("div", { class: "aisle" }), seatRow, mid);
+  });
+  if (L.organ) place(L.orgSlot ? cell(Plan.ORGANIST) : h("div", { class: "slot organ off", title: "No organist in this service" }, h("div", { class: "num" }, "Organ")),
+    (2 * L.organ.from + 2) + " / " + (2 * L.organ.to + 3), mid);
+  return g;
+}
+/** Picks a seat size so the whole loft fits the space it is given. */
+function sizeLoft(g, loft, w, hgt, most) {
+  const L = Plan.layout(loft), n = L.rows.length, U = loftUnits(L);
+  const byW = (w - (U.seatsAcross + 2) * 4) / U.cols;
+  const byH = (hgt - n * 14 - n * 4) / (n * 1.42);   // each row: a label (~14px) and a 2px gap above and below
+  const s = Math.max(22, Math.min(most || 170, Math.floor(Math.min(byW, byH))));
+  g.style.setProperty("--seat", s + "px");
+}
+
+/* ---------------- seat map ---------------- */
+function slotEl(slot, members, warns, extra) {
+  const p = S.plan;
+  const m = members[p.seats[slot]];
+  const isOrg = slot === Plan.ORGANIST;
+  const cls = ["slot", m && "filled", isOrg && "organ", warns[slot] && "warn", extra.sideBad.has(slot) && "sidebad", S.pick && S.pick.from === slot && "picked"].filter(Boolean).join(" ");
+  const L = Plan.layout(p.loft);
+  const el = h("div", { class: cls, dataset: { slot }, title: L.label[slot] + (warns[slot] ? " — " + warns[slot] : "") });
+  if (m) {
+    el.dataset.member = m.id;
+    el.style.setProperty("--vc", isOrg ? "var(--org)" : vcolor(m));
+    el.append(avatar(m), h("div", { class: "nm" }, shortName(m)), h("div", { class: "vl" }, isOrg ? "Organist" : (m.voice || "–")));
+    const b = [];
+    if (!isOrg && p.seats[Plan.HVO_RES] === m.id) b.push(h("span", { class: "b-hvor" }, "HVO-R"));
+    if (!isOrg && extra.movers.has(m.id)) b.push(h("span", { class: "b-star" }, "★"));
+    if (m.trainee) b.push(h("span", { class: "b-trainee", title: "Trainee" }, "*"));
+    if (OTHERS[m.id]) b.push(h("span", { class: "b-multi", title: "Also " + alsoText(m.id) }, (OTHERS[m.id].length + 1) + "×"));
+    if (b.length) el.append(h("div", { class: "badges" }, b));
+  } else {
+    el.append(h("div", { class: "num" }, isOrg ? "Organist" : String(L.number[slot])));
+  }
+  return el;
+}
+/* More than one assignment in this weekday or weekend set (see Plan.otherAssignments). */
+let OTHERS = {};
+const svcShort = q => (S.plan && q.localeId !== S.plan.localeId ? shortLoc(q.localeId) + " " : "") + Plan.DAY_NAME[dateObj(q.date).getDay()].slice(0, 3) + (q.time ? " " + fmtTime(q.time) : "");
+/** Where a member serves in one plan: "Primary 3", "HVO", "Primary 3 + HVO reserba"… or "" when not at all. */
+function setRole(q, id) {
+  const L = Plan.layout(q.loft), out = [];
+  const seat = L.singer.find(s => q.seats[s] === id);
+  if (seat) out.push(L.label[seat]);
+  if (q.seats[Plan.ORGANIST] === id) out.push("Organ");
+  if (q.seats[Plan.HVO] === id) out.push("HVO");
+  if (q.seats[Plan.HVO_RES] === id) out.push("HVO reserba");
+  if (q.seats[Plan.ORG_RES] === id) out.push("Organist reserba");
+  return out.join(" + ");
+}
+/** A member's assignments in this plan's weekday/weekend set, in every locale, as chips that open each plan. */
+function assignmentChips(id) {
+  const p = S.plan;
+  const list = [p, ...Plan.setMates(S.plans, p, { allLocales: true })]
+    .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")))
+    .map(q => [q, setRole(q, id)]).filter(([q, r]) => r);
+  return list.map(([q, r]) => q === p
+    ? h("span", { class: "hchip here" }, "Here · " + r)
+    : h("button", { class: "hchip", title: "Open this plan", onclick: () => goToPlan(q) }, svcShort(q) + " · " + r));
+}
+async function goToPlan(q) {
+  if (q.localeId !== S.meta.localeId) { S.meta.localeId = q.localeId; await DB.put("meta", S.meta); toast("Now in " + locName(q.localeId) + ".", 2500); }
+  openPlan(q.id);
+}
+const alsoText = id => (OTHERS[id] || []).map(svcShort).join(", ");
+function dutyEl(slot, members, warns) {
+  const m = members[S.plan.seats[slot]];
+  const color = slot.startsWith("HVO") ? "var(--hvo)" : "var(--org)";
+  const el = h("div", { class: ["dslot", m && "filled", warns[slot] && "warn", "required", S.pick && S.pick.from === slot && "picked"].filter(Boolean).join(" "),
+    dataset: { slot }, style: "--dc:" + color, title: warns[slot] || "" });
+  if (m) el.dataset.member = m.id;
+  el.append(m ? avatar(m) : h("div", { class: "ava", style: "--vc:transparent;border:2px dashed var(--line)" }),
+    h("div", {}, h("div", { class: "lab" }, Plan.layout(S.plan.loft).label[slot],
+      m && slot === Plan.HVO && OTHERS[m.id] ? h("span", { class: "multi", title: "Also " + alsoText(m.id) }, (OTHERS[m.id].length + 1) + "×") : null),
+      h("div", { class: "who" + (m ? "" : " none") }, m ? m.name : "Not set")));
+  return el;
+}
+function renderMap() {
+  const p = S.plan, members = byId(), warns = Plan.warnings(p.seats, members, p.loft), sum = Plan.summary(p.seats, members, p.loft);
+  const L = Plan.layout(p.loft);
+  const dk = dakoOf(p);
+  $("#mapTitle").textContent = planTitle(p) + " · " + fmtShort(p.date) + (p.time ? " " + fmtTime(p.time) : "") + (dk && loc().dakos.length > 1 ? " · " + dk.name : "");
+  const sideBad = new Set();
+  sum.sides.forEach(sp => L.rows[sp.row][sp.side].forEach(s => sideBad.add(s)));
+  const extra = { sideBad, movers: new Set(Plan.activeMovers(p)) };
+  OTHERS = Plan.otherAssignments(S.plans, p, { allLocales: true });   // a visiting choir's home services count too
+  const grid = loftGrid(p.loft, id => slotEl(id, members, warns, extra));
+  $("#loftWrap").replaceChildren(grid);
+
+  const d = $("#duties"); d.replaceChildren(h("h3", {}, "Duties"));
+  d.hidden = !L.panel.length;   // PNK services have only the organist, who sits in the loft
+  L.panel.forEach(s => d.append(dutyEl(s, members, warns)));
+
+  const c = $("#counts"); c.replaceChildren();
+  for (const v of Plan.VOICES) c.append(h("span", { class: "vchip", title: Plan.VOICE_NAME[v] }, h("i", { style: "background:" + VCOLOR[v] }), v + " " + sum.voices[v]));
+  if (sum.empty) c.append(h("span", { class: "vchip", style: "color:var(--muted)" }, sum.empty + " empty"));
+  if (sum.sides.length) c.append(h("button", { class: "tag need", onclick: () => toast(sum.sides.map(x => x.text).join(" "), 5000) }, "Side rule"));
+  const multi = [...Plan.assignedIds(p)].filter(id => OTHERS[id] && members[id]);
+  if (multi.length) c.append(h("button", { class: "tag need", title: "Also serving in another " + (isWeekendDay(p.date) ? "weekend" : "weekday") + " service this week",
+    onclick: () => toast(multi.map(id => shortName(members[id]) + " (also " + alsoText(id) + ")").join(", ") + ".", 6000) }, multi.length + " serving twice"));
+  c.append(sum.complete ? h("span", { class: "tag ok" }, "Duties set") : h("button", { class: "tag need", onclick: () => toast("Still needed: " + sum.missing.map(s => L.label[s]).join(", ") + ".", 4000) }, "Needs " + sum.missing.length));
+  $("#undoBtn").disabled = !S.history.length;
+
+  renderRoster(members);
+  renderHint(members, warns);
+  requestAnimationFrame(() => fitLoft());
+}
+function fitLoft() {
+  const wrap = $("#loftWrap"), g = wrap.firstChild;
+  if (!g || S.view !== "map") return;
+  sizeLoft(g, S.plan.loft, wrap.clientWidth, wrap.clientHeight);
+  fitSeatNames();
+}
+// A long first name ("Britannica") shrinks to fit its seat instead of being cut off.
+function fitSeatNames() {
+  document.querySelectorAll("#vMap .slot .nm").forEach(el => {
+    el.style.fontSize = "";
+    if (el.scrollWidth > el.clientWidth && el.clientWidth > 0) {
+      const px = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = Math.max(7, Math.floor(px * el.clientWidth / el.scrollWidth * 10) / 10) + "px";
+    }
+  });
+}
+window.addEventListener("resize", () => { if (S.view === "map") fitLoft(); if (S.view === "locale") drawPreview(); });
+function renderRoster(members) {
+  const tools = $("#rtools"); tools.replaceChildren();
+  const chips = [["all", "All"], ["S1", "Soprano 1"], ["S2", "Soprano 2"], ["A", "Alto"], ["T", "Tenor"], ["B", "Bass"], ["org", "Organists"], ["hvo", "HVOs"]];
+  for (const [k, lab] of chips) tools.append(h("button", { class: "chip" + (S.filter === k ? " on" : ""), onclick: () => { S.filter = k; renderMap(); } }, lab));
+  tools.append(h("button", { class: "chip" + (S.showSeated ? " on" : ""), onclick: () => { S.showSeated = !S.showSeated; renderMap(); } }, S.showSeated ? "Showing seated" : "Show seated"));
+  const other = Plan.groupOf(S.plan) === "pnk" ? "adults" : "PNK";
+  tools.append(h("button", { class: "chip" + (S.showOthers ? " on" : ""), title: "For a temporary assignment from the other choir (search finds everyone)",
+    onclick: () => { S.showOthers = !S.showOthers; renderMap(); } }, "Include " + other));
+  for (const g of S.plan.guests || []) tools.append(h("button", { class: "chip on guest", title: "Remove this visiting group from the roster (anyone seated stays seated)",
+    onclick: () => removeGuests(g) }, shortLoc(g.localeId) + " · " + GUEST_GROUP[g.group] + " ✕"));
+  if (S.locales.length > 1) tools.append(h("button", { class: "chip", title: "Seat members of another locale in this plan", onclick: guestDialog }, "+ Other locale"));
+  const q = h("input", { class: "search", type: "search", placeholder: "Search", value: S.query });
+  q.addEventListener("input", () => { S.query = q.value; renderRosterList(); });
+  tools.append(q);
+  renderRosterList();
+}
+function guestDialog() {
+  const p = S.plan, others = S.locales.filter(l => l.id !== p.localeId);
+  const sel = h("select", {}, ...others.map(l => h("option", { value: l.id }, l.name)));
+  let grp = Plan.groupOf(p);
+  const seg = h("div", { class: "seg" });
+  const drawSeg = () => seg.replaceChildren(...Object.entries(GUEST_GROUP).map(([k, lab]) =>
+    h("button", { class: grp === k ? "on" : "", onclick: () => { grp = k; drawSeg(); count(); } }, lab)));
+  const info = h("p", { style: "margin:4px 0 0;color:var(--muted)" });
+  const count = () => { info.textContent = plural(guestMembers(p, { localeId: sel.value, group: grp }).length, "member") + " will be listed in this plan's roster, tagged with their locale. Nobody is moved."; };
+  sel.addEventListener("change", count);
+  drawSeg(); count();
+  modal(h("div", { class: "dlg" }, h("h2", {}, "Seat members of another locale"),
+    h("label", { class: "field" }, h("span", {}, "Locale"), sel),
+    h("div", { class: "field" }, h("span", {}, "Choir"), seg), info,
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        p.guests = (p.guests || []).filter(g => g.localeId !== sel.value).concat([{ localeId: sel.value, group: grp }]);
+        p.updated = Date.now(); await DB.put("plans", p); closeModal(); render();
+      } }, "Add to roster"))));
+}
+async function removeGuests(g) {
+  const p = S.plan;
+  p.guests = (p.guests || []).filter(x => x !== g);
+  p.updated = Date.now(); await DB.put("plans", p); render();
+}
+function rosterMatches(m) {
+  const f = S.filter;
+  if (f === "org" && !(m.duties && m.duties.organist)) return false;
+  if (f === "hvo" && !(m.duties && m.duties.hvo)) return false;
+  if (Plan.VOICES.includes(f) && m.voice !== f) return false;
+  const q = S.query.trim().toLowerCase();
+  return !q || (m.name + " " + (m.nickname || "")).toLowerCase().includes(q);
+}
+function renderRosterList() {
+  const seated = Plan.seatedIds(S.plan.seats, S.plan.loft);
+  const list = $("#rlist"); list.replaceChildren();
+  const mine = locMembers();
+  // The plan's own choir (Adult or PNK) is listed; the other choir only on request or when searching,
+  // for temporary assignments.
+  const grp = Plan.groupOf(S.plan), ownGroup = m => Plan.inGroup(m, grp);
+  const ok = m => (S.showSeated || !seated.has(m.id)) && rosterMatches(m);
+  const others = S.showOthers || S.query.trim();
+  const own = sortMembers(mine.filter(ownGroup)).filter(ok), rest = others ? sortMembers(mine.filter(m => !ownGroup(m))).filter(ok) : [];
+  // Visiting groups, one block per locale.
+  const mineIds = new Set(mine.map(m => m.id)), guestHead = new Map(), guests = [];
+  for (const g of S.plan.guests || []) {
+    const part = sortMembers(guestMembers(S.plan, g).filter(m => !mineIds.has(m.id) && !guests.includes(m))).filter(ok);
+    if (part.length) { guestHead.set(part[0], shortLoc(g.localeId)); guests.push(...part); }
+  }
+  const shown = [...own, ...rest, ...guests];
+  if (!mine.some(ownGroup) && !(S.plan.guests || []).length) list.append(h("div", { class: "none", style: "max-width:260px;flex:none" },
+    grp === "pnk" ? "No PNK members in " + loc().name + " yet. Add them on Members (Choir: PNK), or Restore the PNK file with “Add what's missing”."
+      : "No adult members yet."));
+  for (const m of shown) {
+    if (m === rest[0]) list.append(h("div", { class: "rsep" }, grp === "pnk" ? "Adults" : "PNK"));
+    if (guestHead.has(m)) list.append(h("div", { class: "rsep guest" }, guestHead.get(m)));
+    list.append(h("div", { class: "rcard" + (seated.has(m.id) ? " seated" : "") + (S.pick && S.pick.id === m.id && !S.pick.from ? " picked" : ""), dataset: { member: m.id }, style: "--vc:" + vcolor(m) },
+      // Everyone can be an HVO, so only the organist tag earns room here, on the voice line.
+      avatar(m), h("div", { class: "nm" }, (m.trainee ? "*" : "") + (m.nickname || m.name)), h("div", { class: "vl" }, vname(m), m.duties && m.duties.organist ? h("span", { class: "orgtag" }, "ORG") : null),
+      mineIds.has(m.id) ? null : h("div", { class: "loctag" }, shortLoc(m.localeId)),
+      // Already serving in this weekday/weekend set: pick someone else if you can.
+      // Tap the badge to see where they serve (it picks them without seating them).
+      OTHERS[m.id] ? h("button", { class: "multi", title: "Already in " + alsoText(m.id), onclick: () => { S.pick = { id: m.id, from: null }; renderMap(); } }, OTHERS[m.id].length + "× this set") : null));
+  }
+  if (!mine.length && !(S.plan.guests || []).length) list.append(h("div", { class: "none" }, "No members yet — add them on the Members screen."));
+  else if (!shown.length) list.append(h("div", { class: "none" }, seated.size && !S.showSeated ? "Everyone here is seated. Tap “Show seated” to see them." : "Nobody matches."));
+}
+function renderHint(members, warns) {
+  const el = $("#hint");
+  if (!S.pick) { el.hidden = true; return; }
+  const p = S.plan, m = members[S.pick.id], from = S.pick.from;
+  const L = Plan.layout(p.loft);
+  const isSinger = from && L.singer.includes(from);
+  const starrable = isSinger && L.rows.some(r => r.sideRule);
+  const starred = (p.movers || []).includes(S.pick.id);
+  el.hidden = false;
+  const chips = m ? assignmentChips(m.id) : [];
+  const inSet = Plan.inSets(p);
+  const others = chips.filter(c => !c.classList.contains("here")).length;
+  el.replaceChildren(h("span", {}, h("b", {}, m ? shortName(m) : ""),
+      from && warns[from] ? " — " + warns[from] : inSet ? (others ? " — this " + (Plan.setKey(p).split("|")[1] === "weekend" ? "weekend" : "weekday") + " set:" : " — no other assignments this set") : !from ? " — tap a seat or duty" : ""),
+  ...[...(inSet ? chips : []),
+    !from && inSet && others && h("span", { style: "opacity:.75" }, "Tap a seat to place them."),
+    starrable && h("button", { class: "btn", title: "Moves to the secondary loft if it is short", onclick: () => toggleMover(S.pick.id) }, starred ? "Unmark ★" : "Mark ★"),
+    from && h("button", { class: "btn", onclick: () => applyResult(Plan.unseat(p.seats, from, p.loft, byId())) }, "Remove"),
+    h("button", { class: "btn", onclick: () => { S.pick = null; renderMap(); } }, "Cancel")].filter(Boolean));   // (a null would show as "null")
+}
+function snapshot() { return { seats: S.plan.seats, movers: (S.plan.movers || []).slice() }; }
+async function commit(seats, movers) {
+  S.history.push(snapshot());
+  if (S.history.length > 40) S.history.shift();
+  S.plan.seats = seats;
+  if (movers) S.plan.movers = movers;
+  S.plan.updated = Date.now();
+  S.pick = null;
+  renderMap();
+  await DB.put("plans", S.plan);
+}
+function applyResult(r) {
+  if (r.error) { toast(r.error, 4000); S.pick = null; renderMap(); return; }
+  if (r.notice) toast(r.notice, 4000);
+  commit(r.seats);
+}
+function placeMember(slot, id, from) {
+  const r = Plan.place(S.plan.seats, slot, id, from, S.plan.loft, byId());
+  if (!r.error && Plan.layout(S.plan.loft).singer.includes(slot)) noteTrail(slot, id);
+  applyResult(r);
+}
+/* The seats filled most recently, per voice and overall: tap-to-seat continues from them. */
+function noteTrail(slot, id) {
+  const v = (byId()[id] || {}).voice, k = Plan.VOICES.includes(v) ? v : "?";
+  for (const key of [k, "any"]) { const t = S.trail[key]; S.trail[key] = [t ? t[1] : null, slot]; }
+}
+// Tapping a roster card seats them next to the last seat of their voice (see Plan.tapTarget).
+function autoSeat(id) {
+  const to = Plan.tapTarget(S.plan.seats, S.plan.loft, byId(), id, S.trail);
+  if (!to) { toast("Every seat is taken. Drag them onto a seat or a duty instead.", 3500); return; }
+  placeMember(to, id, null);
+}
+function toggleMover(id) {
+  const set = new Set(S.plan.movers || []);
+  set.has(id) ? set.delete(id) : set.add(id);
+  commit(S.plan.seats, [...set]);
+}
+
+/* ---- drag with pointer events (HTML5 drag-and-drop does not work with touch in Android WebView) ---- */
+let drag = null;
+function dropTarget(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return null;
+  return el.closest("#vMap [data-slot]") || el.closest("#roster");
+}
+function clearOver() { document.querySelectorAll(".over").forEach(e => e.classList.remove("over")); }
+// Roster gestures (touch): a card lifted upwards, or held still for a moment, is picked up and dragged;
+// a flat sideways swipe scrolls the roster. The roster scrolls in code (touch-action:none), because a
+// browser-handled scroll would steal any slanted drag towards a seat.
+const LONG_PRESS = 320;
+function startDrag(e) {
+  drag.mode = "drag";
+  clearTimeout(drag.timer);
+  const m = byId()[drag.id];
+  drag.ghost = h("div", { class: "ghost" }, avatar(m), shortName(m));
+  document.body.append(drag.ghost);
+  moveGhost(e.clientX, e.clientY);
+  try { drag.el.setPointerCapture(drag.pid); } catch (_) {}
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+}
+function moveGhost(x, y) {
+  drag.ghost.style.transform = "translate(" + (x - 34) + "px," + (y - 60) + "px)";
+  const t = dropTarget(x, y);
+  if (t !== drag.over) { clearOver(); if (t && t !== drag.el) t.classList.add("over"); drag.over = t; }
+}
+$("#vMap").addEventListener("pointerdown", e => {
+  if (e.button > 0 || e.target.closest("button,input")) return;
+  const card = e.target.closest("[data-member]");
+  const slot = e.target.closest("[data-slot]");
+  const inList = !!e.target.closest("#rlist");
+  if (!card && !slot && !inList) return;
+  stopFling();
+  drag = { id: card ? card.dataset.member : null, from: card ? card.dataset.slot || null : null, el: card || slot || $("#rlist"),
+    x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, pid: e.pointerId, mouse: e.pointerType === "mouse",
+    inList, mode: null, scroll0: $("#rlist").scrollLeft, vx: 0, t: performance.now() };
+  if (drag.id && inList && !drag.mouse) {
+    const d = drag;
+    d.timer = setTimeout(() => { if (drag === d && !d.mode) startDrag({ clientX: d.x, clientY: d.y }); }, LONG_PRESS);
+  }
+});
+window.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  const now = performance.now();
+  drag.vx = (e.clientX - drag.x) / Math.max(1, now - drag.t); drag.t = now;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (!drag.mode) {
+    if (Math.hypot(dx, dy) < 8) return;
+    clearTimeout(drag.timer);
+    const slanted = dy < 0 && Math.abs(dy) > Math.abs(dx) * 0.2;   // seats and duties are always above the roster; ~11° up is a lift, flatter is a scroll
+    if (drag.id && (!drag.inList || drag.mouse || slanted)) startDrag(e);
+    else if (drag.inList) drag.mode = "scroll";
+    else { drag = null; return; }
+  }
+  e.preventDefault();
+  if (drag.mode === "scroll") $("#rlist").scrollLeft = drag.scroll0 - dx;
+  else moveGhost(e.clientX, e.clientY);
+}, { passive: false });
+window.addEventListener("pointerup", e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const d = drag; drag = null;
+  clearTimeout(d.timer);
+  if (d.mode === "scroll") return fling(-d.vx);
+  if (d.mode === "drag") {
+    d.ghost.remove(); clearOver();
+    const t = dropTarget(e.clientX, e.clientY);
+    if (t && t.dataset.slot) { if (t.dataset.slot !== d.from) placeMember(t.dataset.slot, d.id, d.from); }
+    else if (t && t.id === "roster" && d.from) applyResult(Plan.unseat(S.plan.seats, d.from, S.plan.loft, byId()));
+    return;
+  }
+  if (d.id || d.el.dataset.slot) tap(d);
+  else if (S.pick && S.pick.from) applyResult(Plan.unseat(S.plan.seats, S.pick.from, S.plan.loft, byId())); // tapped empty roster: send back
+});
+window.addEventListener("pointercancel", () => { if (drag) { clearTimeout(drag.timer); if (drag.ghost) drag.ghost.remove(); } clearOver(); drag = null; });
+// On a laptop the mouse wheel scrolls the roster sideways (it is one long row of cards).
+$("#rlist").addEventListener("wheel", e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  e.preventDefault(); stopFling();
+  $("#rlist").scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+}, { passive: false });
+// A little momentum after a roster swipe, like a normal scrolling list.
+let flingRaf = 0;
+function stopFling() { cancelAnimationFrame(flingRaf); flingRaf = 0; }
+function fling(v) {
+  stopFling();
+  const list = $("#rlist");
+  let last = performance.now();
+  const step = now => {
+    const dt = now - last; last = now;
+    list.scrollLeft += v * dt;
+    v *= Math.pow(0.994, dt);
+    if (Math.abs(v) > 0.02) flingRaf = requestAnimationFrame(step);
+  };
+  if (Math.abs(v) > 0.1) flingRaf = requestAnimationFrame(step);
+}
+// Tap fallback: tap a card, then tap where it goes.
+function tap(d) {
+  const slot = d.el.dataset.slot || null;
+  if (S.pick) {
+    if (slot && !(S.pick.from === slot)) return placeMember(slot, S.pick.id, S.pick.from);
+    if (S.pick.id === d.id && S.pick.from === (d.from || null)) { S.pick = null; return renderMap(); }
+  }
+  if (d.id && !d.from && d.inList && !Plan.seatedIds(S.plan.seats, S.plan.loft).has(d.id)) return autoSeat(d.id);
+  if (d.id) { S.pick = { id: d.id, from: d.from }; return renderMap(); }
+  toast("Drag a member here, or tap a member in the roster to seat them.");
+}
+$("#undoBtn").onclick = () => {
+  if (!S.history.length) return;
+  const prev = S.history.pop();
+  S.plan.seats = prev.seats; S.plan.movers = prev.movers;
+  S.plan.updated = Date.now();
+  S.pick = null;
+  renderMap();
+  DB.put("plans", S.plan);
+};
+$("#mapTitle").onclick = () => editPlanDialog(S.plan);
+$("#arrangeBtn").onclick = () => {
+  const next = Plan.arrange(S.plan.seats, S.plan.loft, byId());
+  if (JSON.stringify(next) === JSON.stringify(S.plan.seats)) { toast("Already sorted by voice."); return; }
+  commit(next);
+  toast("Sorted by voice: Soprano 1, Soprano 2, Alto, Tenor, Bass. Undo puts them back.", 4000);
+};
+
+/* ---------------- members ---------------- */
+/* Members screen filters: one choice each for choir, voice and KAP, plus any number of tags; all must match. */
+const MTAGS = { org: ["Organists", m => m.duties && m.duties.organist], hvo: ["HVOs", m => m.duties && m.duties.hvo],
+  trainee: ["Trainees", m => m.trainee], nophoto: ["No photo", m => !m.photo] };
+function memberMatches(m) {
+  const f = S.mf;
+  if (f.group && !Plan.inGroup(m, f.group)) return false;
+  if (f.voice && (f.voice === "none" ? Plan.VOICES.includes(m.voice) : m.voice !== f.voice)) return false;
+  if (f.kap && m.kap !== f.kap) return false;
+  return f.tags.every(t => MTAGS[t][1](m));
+}
+function renderMemberFilters(mine, shown) {
+  const f = S.mf, box = $("#mfilters");
+  const set = (k, v) => { f[k] = f[k] === v ? "" : v; renderMembers(); };
+  const chip = (on, label, onclick) => h("button", { class: "chip" + (on ? " on" : ""), onclick }, label);
+  const any = f.group || f.voice || f.kap || f.tags.length;
+  const row = (title, ...chips) => h("div", { class: "mf-row" }, h("span", { class: "mf-lab" }, title), h("div", { class: "chips", style: "display:flex;gap:6px" }, ...chips));
+  box.replaceChildren(...[
+    mine.some(m => (m.group || "adult") !== "adult") ? row("Choir", ...[["adult", "Adult"], ["pnk", "PNK"]].map(([k, l]) => chip(f.group === k, l, () => set("group", k)))) : null,
+    row("Voice", ...[...Plan.VOICES.map(v => [v, Plan.VOICE_NAME[v]]), ["none", "No voice"]].map(([k, l]) => chip(f.voice === k, l, () => set("voice", k)))),
+    row("KAP", ...Object.keys(Plan.KAP).map(k => chip(f.kap === k, Plan.KAP[k], () => set("kap", k)))),
+    row("Tags", ...Object.keys(MTAGS).map(k => chip(f.tags.includes(k), MTAGS[k][0], () => { f.tags = f.tags.includes(k) ? f.tags.filter(x => x !== k) : [...f.tags, k]; renderMembers(); }))),
+    h("div", { class: "mf-row mf-sum" }, h("span", {}, (any || S.mQuery.trim() ? "Showing " + shown + " of " : "") + plural(mine.length, "member")),
+      any ? h("button", { class: "linkbtn", onclick: () => { S.mf = { group: "", voice: "", kap: "", tags: [] }; renderMembers(); } }, "Clear filters") : null)].filter(Boolean));
+}
+function renderMembers() {
+  const mine = locMembers();
+  $("#membersTitle").textContent = "Members (" + mine.length + ")";
+  const g = $("#mgrid"); g.replaceChildren();
+  const q = S.mQuery.trim().toLowerCase();
+  const list = sortMembers(mine).filter(m => (!q || (m.name + " " + (m.nickname || "")).toLowerCase().includes(q)) && memberMatches(m));
+  renderMemberFilters(mine, list.length);
+  renderSelectBar(list);
+  if (!mine.length) g.append(h("div", { class: "empty-state", style: "grid-column:1/-1" }, h("b", {}, "No members yet"), "Tap “Add” for each choir member, organist and HVO of " + (loc() ? loc().name : "this locale") + "."));
+  if (mine.length && !list.length) g.append(h("div", { class: "empty-state", style: "grid-column:1/-1" }, h("b", {}, "Nobody matches"), "Change or clear the filters above."));
+  const gOf = m => m.group || "adult";
+  const mixed = new Set(mine.map(gOf)).size > 1;
+  const SECTION = { adult: "Adult choir", pnk: "PNK · Pagsamba ng Kabataan", both: "Adult choir and PNK" };
+  for (const k of ["adult", "pnk", "both"]) {
+    const part = list.filter(m => gOf(m) === k);
+    if (mixed && part.length) g.append(h("div", { class: "msec" }, SECTION[k] + " (" + part.length + ")"));
+    for (const m of part) g.append(h("div", { class: "mcard" + (S.msel && S.msel.has(m.id) ? " sel" : ""), style: "--vc:" + vcolor(m),
+      onclick: () => { if (!S.msel) return memberDialog(m); S.msel.has(m.id) ? S.msel.delete(m.id) : S.msel.add(m.id); renderMembers(); } },
+      S.msel ? h("span", { class: "tick" }, S.msel.has(m.id) ? "✓" : "") : null,
+      avatar(m), h("div", { class: "nm" }, (m.trainee ? "*" : "") + m.name), h("div", { class: "nick" }, "Seat: " + shortName(m) + (m.trainee ? " · Trainee" : "")), h("div", { class: "vl" }, vname(m)),
+      (m.prkGrp || m.kap) ? h("div", { class: "grp" }, [m.prkGrp, Plan.KAP[m.kap]].filter(Boolean).join(" · ")) : null, dutyDots(m)));
+  }
+}
+$("#mSearch").addEventListener("input", e => { S.mQuery = e.target.value; renderMembers(); });
+/* Select mode: tick several members and move them to another locale (a transfer). */
+function renderSelectBar(list) {
+  const bar = $("#mSelBar"); bar.replaceChildren();
+  $("#addMember").hidden = !!S.msel;
+  if (S.locales.length < 2) { S.msel = null; return; }
+  if (!S.msel) { bar.append(h("button", { class: "btn", onclick: () => { S.msel = new Set(); renderMembers(); } }, "Select")); return; }
+  const all = list.length && list.every(m => S.msel.has(m.id));
+  bar.append(h("b", {}, S.msel.size + " selected"),
+    h("button", { class: "btn", onclick: () => { list.forEach(m => all ? S.msel.delete(m.id) : S.msel.add(m.id)); renderMembers(); } }, all ? "Clear shown" : "Select all shown"),
+    h("button", { class: "btn primary", disabled: !S.msel.size, onclick: () => moveDialog() }, "Move to locale…"),
+    h("button", { class: "btn", onclick: () => { S.msel = null; renderMembers(); } }, "Done"));
+}
+function moveDialog(ids) {
+  ids = ids || [...S.msel];
+  const one = ids.length === 1 && S.members.find(m => m.id === ids[0]), others = S.locales.filter(l => l.id !== loc().id);
+  const sel = h("select", {}, ...others.map(l => h("option", { value: l.id }, l.name)));
+  modal(h("div", { class: "dlg" }, h("h2", {}, "Move " + (one ? one.name : plural(ids.length, "member")) + " to another locale"),
+    h("label", { class: "field" }, h("span", {}, "To locale"), sel),
+    h("p", { style: "color:var(--muted)" }, "They leave " + loc().name + "'s member list and roster. " + (() => {
+      const today = todayISO(), mine = new Set(ids);
+      const upcoming = locPlans().filter(p => p.date >= today && Object.values(p.seats || {}).some(id => mine.has(id)));
+      return (upcoming.length ? "They stay in the " + plural(upcoming.length, "upcoming seat plan") + " they are already assigned to (" + upcoming.map(p => fmtShort(p.date)).join(", ") + "), and in past plans. "
+        : "Past seat plans keep them where they sat. ") + "New plans started from the weekly checklist leave them out.";
+    })()),
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        for (const m of S.members) if (ids.includes(m.id)) { m.localeId = sel.value; await DB.put("members", m); }
+        S.msel = null; closeModal(); render();
+        toast((one ? one.name : plural(ids.length, "member")) + " moved to " + locName(sel.value) + ".", 4000);
+      } }, "Move"))));
+}
+
+function memberDialog(src) {
+  const l = loc();
+  const m = src ? JSON.parse(JSON.stringify(src)) : { id: uid(), localeId: l.id, given: "", surname: "", name: "", nickname: null, voice: null, prkGrp: "", kap: "", group: "adult", trainee: false, duties: { organist: false, hvo: false }, photo: null };
+  m.duties = m.duties || { organist: false, hvo: false };
+  const given = h("input", { type: "text", value: m.given || "", placeholder: "Given names, e.g. Britannica Jane" });
+  const surname = h("input", { type: "text", value: m.surname || "", placeholder: "Surname, e.g. Claveria" });
+  const nick = h("input", { type: "text", value: m.nickname || "" });
+  const prk = h("input", { type: "text", value: m.prkGrp || "", placeholder: "e.g. 6-1" });
+  const ava = h("div");
+  const seg = h("div", { class: "seg" });
+  const kapSeg = h("div", { class: "seg" });
+  const grpSeg = h("div", { class: "seg" });
+  if (!m.group) m.group = "adult";
+  const photoLink = h("button", { class: "linkbtn", onclick: () => pickPhoto() });
+  const cameraLink = h("button", { class: "linkbtn", onclick: () => choosePhoto(setPhoto, true) }, "Take photo");
+  const current = () => Object.assign({}, m, { given: given.value.trim(), surname: surname.value.trim(), name: Plan.fullName({ given: given.value, surname: surname.value }) });
+  const drawAva = () => {
+    const a = avatar(Object.assign(current(), { name: current().name || "?" })); a.onclick = pickPhoto; ava.replaceChildren(a);
+    photoLink.textContent = m.photo ? "Choose another photo" : "Choose photo";
+    // What the seat would show without a nickname.
+    const others = locMembers().filter(x => x.id !== m.id).map(x => Object.assign({}, x, { nickname: null }));
+    nick.placeholder = "Seat shows “" + (Plan.shortNames([...others, Object.assign(current(), { nickname: null })])[m.id] || "") + "” — type to change";
+  };
+  const drawSeg = () => {
+    seg.replaceChildren(...[...Plan.VOICES, null].map(v => h("button", { class: m.voice === v ? "on" : "", style: "--vc:" + (v ? VCOLOR[v] : "var(--vN)"),
+      onclick: () => { m.voice = v; drawSeg(); drawAva(); } }, v ? Plan.VOICE_NAME[v] : "None")));
+    kapSeg.replaceChildren(...[...Object.keys(Plan.KAP), ""].map(k => h("button", { class: m.kap === k ? "on" : "",
+      onclick: () => { m.kap = k; drawSeg(); } }, k ? Plan.KAP[k] : "—")));
+    grpSeg.replaceChildren(...[["adult", "Adult"], ["pnk", "PNK (Pagsamba ng Kabataan)"], ["both", "Both"]].map(([k, lab]) => h("button", { class: m.group === k ? "on" : "",
+      onclick: () => { m.group = k; drawSeg(); } }, lab)));
+  };
+  const org = h("input", { type: "checkbox", checked: m.duties.organist });
+  const hvo = h("input", { type: "checkbox", checked: m.duties.hvo });
+  const trainee = h("input", { type: "checkbox", checked: !!m.trainee });
+  const removePhoto = h("button", { class: "linkbtn", hidden: !m.photo, onclick: () => { m.photo = null; removePhoto.hidden = true; drawAva(); } }, "Remove photo");
+  function setPhoto(url) { m.photo = url; removePhoto.hidden = false; drawAva(); }
+  function pickPhoto() { choosePhoto(setPhoto); }
+  given.addEventListener("input", drawAva); surname.addEventListener("input", drawAva);
+  drawAva(); drawSeg();
+  modal(h("div", { class: "dlg" },
+    h("h2", {}, src ? "Edit member" : "Add member"),
+    h("div", { class: "mtop" },
+      h("div", { class: "photo-actions" }, ava, cameraLink, photoLink, removePhoto),
+      h("div", { class: "fields" },
+        h("div", { class: "two" }, h("label", { class: "field" }, h("span", {}, "Given names"), given), h("label", { class: "field" }, h("span", {}, "Surname"), surname)),
+        h("label", { class: "field" }, h("span", {}, "Nickname on seats"), nick),
+        h("div", { class: "field" }, h("span", {}, "Choir"), grpSeg),
+        h("div", { class: "field" }, h("span", {}, "Voice"), seg),
+        h("div", { class: "two" }, h("label", { class: "field" }, h("span", {}, "PRK-GRP"), prk), h("div", { class: "field" }, h("span", {}, "KAP"), kapSeg)),
+        h("div", { class: "field" }, h("span", {}, "Can also serve as"),
+          h("div", { class: "checks" }, h("label", {}, org, "Organist"), h("label", {}, hvo, "HVO (Hymn video operator)"))),
+        h("div", { class: "checks" }, h("label", { title: "Shown with * on seats; left off the Suguan unless you include trainees" }, trainee, "Trainee (marked *)")))),
+    h("div", { class: "actions" },
+      src && h("button", { class: "btn danger", onclick: () => deleteMember(src) }, "Delete"),
+      src && S.locales.length > 1 && h("button", { class: "btn", title: "Transfer to another locale (unsaved changes here are not kept)", onclick: () => moveDialog([src.id]) }, "Transfer…"),
+      h("span", { class: "grow" }),
+      h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        Object.assign(m, current(), { nickname: nick.value.trim() || null, prkGrp: prk.value.trim(), trainee: trainee.checked, duties: { organist: org.checked, hvo: hvo.checked } });
+        if (!m.name) { toast("Please enter a name."); given.focus(); return; }
+        const i = S.members.findIndex(x => x.id === m.id);
+        if (i >= 0) S.members[i] = m; else S.members.push(m);
+        await DB.put("members", m);
+        closeModal();
+        render();
+        if (!src) toast(m.name + " added.");
+      } }, "Save"))));
+  if (!src) setTimeout(() => given.focus(), 50);
+}
+async function deleteMember(m) {
+  const used = S.plans.filter(p => Plan.layout(p.loft).all.some(s => p.seats[s] === m.id));
+  if (!(await confirmBox("Delete " + m.name + "?", used.length ? "They will also be taken out of " + plural(used.length, "seat plan") + "." : "They are not in any seat plan.", "Delete"))) return;
+  S.members = S.members.filter(x => x.id !== m.id);
+  await DB.del("members", m.id);
+  for (const p of used) { p.seats = Plan.removeMember(p.seats, m.id, p.loft); p.movers = (p.movers || []).filter(x => x !== m.id); p.updated = Date.now(); await DB.put("plans", p); }
+  closeModal();
+  render();
+}
+// Photos are cropped square and shrunk to 256 px so dozens of members stay small on the phone.
+let photoCb = null;
+// camera = open the phone's camera straight away (the input's capture attribute); otherwise the gallery, camera offered alongside.
+function choosePhoto(cb, camera) {
+  if (camera && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) return guideCamera(cb);
+  photoCb = cb; const inp = $(camera ? "#cameraInput" : "#photoInput"); inp.value = ""; inp.click();
+}
+/*
+ * "Take photo": the camera inside the app, with a circle to frame the face. The picture is the
+ * square around the circle, 256 px, like a cropped gallery photo. If the camera can't be opened
+ * (no permission, no camera), it falls back to the phone's own camera app.
+ */
+let CAM = null;
+async function guideCamera(cb) {
+  let facing = "environment", stream = null;   // the back camera: usually someone else holds the tablet
+  const video = h("video", { autoplay: true, playsinline: true, muted: true });
+  const hole = h("div", { class: "cam-hole" });
+  const tip = h("div", { class: "cam-tip" }, "Fit the face inside the circle");
+  const stop = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+  const close = () => { stop(); el.remove(); CAM = null; };
+  async function start() {
+    stop();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    video.srcObject = stream;
+    video.classList.toggle("mirror", facing === "user");
+    await video.play().catch(() => {});
+  }
+  function shoot() {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw) return;
+    const box = video.getBoundingClientRect(), r = hole.getBoundingClientRect();
+    const k = Math.max(box.width / vw, box.height / vh);           // object-fit: cover
+    const ox = (box.width - vw * k) / 2, oy = (box.height - vh * k) / 2;
+    let sx = (r.left - box.left - ox) / k;
+    const sy = (r.top - box.top - oy) / k, size = r.width / k;
+    if (facing === "user") sx = vw - sx - size;                     // the preview is mirrored, the photo is not
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    c.getContext("2d").drawImage(video, sx, sy, size, size, 0, 0, 256, 256);
+    const url = c.toDataURL("image/jpeg", 0.85);
+    close();
+    cb(url);
+  }
+  const el = h("div", { class: "cam" }, video, hole, tip,
+    h("div", { class: "cam-bar" },
+      h("button", { class: "btn", onclick: close }, "Cancel"),
+      h("button", { class: "cam-shoot", "aria-label": "Take the photo", onclick: shoot }),
+      h("button", { class: "btn", onclick: () => { facing = facing === "user" ? "environment" : "user"; start().catch(() => toast("That camera could not be opened.")); } }, "Switch camera")));
+  document.body.append(el);
+  CAM = { close };
+  try { await start(); }
+  catch (e) {
+    close();
+    toast("The camera could not be opened here, so the camera app opens instead.", 3500);
+    photoCb = cb; const inp = $("#cameraInput"); inp.value = ""; inp.click();
+  }
+}
+async function photoPicked(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f || !photoCb) return;
+  try {
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const side = Math.min(img.naturalWidth, img.naturalHeight), N = 256;
+    const c = document.createElement("canvas"); c.width = c.height = N;
+    const sx = (img.naturalWidth - side) / 2, sy = Math.max(0, (img.naturalHeight - side) / 2 - side * 0.08); // faces sit a bit above centre
+    c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, N, N);
+    URL.revokeObjectURL(url);
+    photoCb(c.toDataURL("image/jpeg", 0.82));
+  } catch (err) {
+    toast("That picture could not be opened.");
+  }
+}
+$("#photoInput").addEventListener("change", photoPicked);
+$("#cameraInput").addEventListener("change", photoPicked);
+
+/* ---------------- locale settings: name, chapels and their lofts, weekly services, signatures ---------------- */
+let draftLoft = null;   // the loft being designed; saved only while it is valid
+let dakoPick = null;    // the chapel whose loft is shown in the designer
+function saveLocale() { return DB.put("locales", loc()); }
+function renderLocale() {
+  const l = loc();
+  if (!l) return;
+  const box = $("#settings"); box.replaceChildren();
+  const name = h("input", { type: "text", value: l.name, style: "width:100%" });
+  name.addEventListener("change", () => { if (name.value.trim()) { l.name = name.value.trim(); saveLocale(); } });
+  box.append(h("div", { class: "card" }, h("h2", {}, "Locale"), h("p", { class: "sub" }, "Shown on the plans screen and at the top of the Suguan."), name));
+
+  // Chapels (Dako ng Pagsamba): each has its own loft.
+  if (!l.dakos.some(d => d.id === dakoPick)) dakoPick = l.dakos[0].id;
+  const dako = l.dakos.find(d => d.id === dakoPick);
+  draftLoft = Plan.cloneLoft(dako.loft);
+  const dakoName = h("input", { type: "text", class: "rn", value: dako.name, placeholder: "e.g. Kapilya" });
+  dakoName.addEventListener("change", () => { if (dakoName.value.trim()) { dako.name = dakoName.value.trim(); saveLocale(); renderLocale(); } });
+  const rowsBox = h("div"), errs = h("div", { class: "errors" }), prev = h("div", { class: "preview-box", id: "previewBox" });
+  box.append(h("div", { class: "card" }, h("h2", {}, "Chapels and choir lofts"),
+    h("p", { class: "sub" }, "Each Dako ng Pagsamba has its own loft. Rows go from front to back; a row is split by the organ or an aisle, or not split at all. The organ (if any) can span rows that are next to each other. Changes apply to new seat plans; existing plans keep the loft they were made with."),
+    h("div", { class: "dakos" }, ...l.dakos.map(d => h("button", { class: "chip" + (d === dako ? " on" : ""), onclick: () => { dakoPick = d.id; renderLocale(); } }, "Dako ng " + d.name)),
+      h("button", { class: "chip", onclick: addDako }, "+ Add chapel")),
+    h("div", { class: "rowed" }, h("span", { class: "step" }, "Dako ng"), dakoName,
+      l.dakos.length > 1 && h("button", { class: "btn danger", onclick: () => deleteDako(dako) }, "Remove chapel")),
+    rowsBox, h("button", { class: "btn", onclick: () => { draftLoft.rows.push({ name: "Row " + (draftLoft.rows.length + 1), left: 4, right: 4, middle: "aisle", sideRule: null }); drawRows(); } }, "+ Add row"),
+    errs, prev));
+  const stepper = (r, key, lab, max) => h("span", { class: "step" }, lab,
+    h("button", { onclick: () => { r[key] = Math.max(key === "seats" ? 1 : 0, (r[key] || 0) - 1); drawRows(); } }, "−"), h("b", {}, r[key]),
+    h("button", { onclick: () => { r[key] = Math.min(max, (r[key] || 0) + 1); drawRows(); } }, "+"));
+  function drawRows() {
+    rowsBox.replaceChildren(...draftLoft.rows.map((r, i) => {
+      const nm = h("input", { type: "text", class: "rn", value: r.name });
+      nm.addEventListener("change", () => { r.name = nm.value.trim() || "Row " + (i + 1); drawRows(); });
+      const mid = h("select", {}, h("option", { value: "organ" }, "Organ"), h("option", { value: "aisle" }, "Aisle"), h("option", { value: "none" }, "Not split"));
+      mid.value = r.middle;
+      mid.addEventListener("change", () => {
+        const was = r.middle; r.middle = mid.value;
+        if (r.middle === "none" && was !== "none") r.seats = Math.max(1, Math.min(Plan.MAX_ROW, (r.left || 0) + (r.right || 0) || 6));
+        if (r.middle !== "none" && was === "none") { r.left = Math.min(Plan.MAX_SIDE, Math.ceil(r.seats / 2)); r.right = Math.min(Plan.MAX_SIDE, Math.floor(r.seats / 2)); }
+        drawRows();
+      });
+      const moves = [
+        h("button", { class: "btn icon", disabled: i === 0, "aria-label": "Move up", onclick: () => { draftLoft.rows.splice(i - 1, 0, draftLoft.rows.splice(i, 1)[0]); drawRows(); } }, "↑"),
+        h("button", { class: "btn icon", disabled: i === draftLoft.rows.length - 1, "aria-label": "Move down", onclick: () => { draftLoft.rows.splice(i + 1, 0, draftLoft.rows.splice(i, 1)[0]); drawRows(); } }, "↓"),
+        h("button", { class: "btn icon danger", disabled: draftLoft.rows.length === 1, "aria-label": "Remove row", onclick: () => { draftLoft.rows.splice(i, 1); drawRows(); } }, "✕")];
+      if (r.middle === "none") return h("div", { class: "rowed" }, nm, h("span", { class: "step" }, "Middle ", mid), stepper(r, "seats", "Seats", Plan.MAX_ROW), ...moves);
+      const ruleOn = h("input", { type: "checkbox", checked: !!r.sideRule });
+      const min = h("input", { type: "number", min: 1, max: 12, value: r.sideRule ? r.sideRule.min : 3 });
+      const max = h("input", { type: "number", min: 1, max: 12, value: r.sideRule ? r.sideRule.max : 4 });
+      const setRule = () => { r.sideRule = ruleOn.checked ? { min: parseInt(min.value, 10) || 1, max: parseInt(max.value, 10) || 1 } : null; drawRows(); };
+      [ruleOn, min, max].forEach(x => x.addEventListener("change", setRule));
+      return h("div", { class: "rowed" }, nm, stepper(r, "left", "Left", Plan.MAX_SIDE), h("span", { class: "step" }, "Middle ", mid), stepper(r, "right", "Right", Plan.MAX_SIDE),
+        h("label", { class: "rule", title: "Each side has either nobody or this many singers" }, ruleOn, "Each side 0 or", min, "–", max), ...moves);
+    }));
+    const problems = Plan.validateLoft(draftLoft);
+    errs.replaceChildren(...problems.map(t => h("div", {}, t)));
+    if (!problems.length) { dako.loft = Plan.cloneLoft(draftLoft); saveLocale(); }
+    drawPreview();
+  }
+  drawRows();
+
+  // Weekly services, in two lists: weekdays (Monday–Thursday) and weekends (Friday–Sunday).
+  const svcBox = h("div");
+  const isWeekend = d => d === 5 || d === 6 || d === 0;
+  box.append(h("div", { class: "card" }, h("h2", {}, "Weekly worship services"),
+    h("p", { class: "sub" }, "Each week these appear on the home page as a checklist. A service is held in one chapel, for the adult choir or PNK, with the duties ticked."),
+    svcBox));
+  function addSvc(weekend) { l.services.push({ id: uid(), day: weekend ? 0 : 3, time: weekend ? "08:00" : "19:45", label: "", dakoId: l.dakos[0].id, group: "adult" }); saveLocale(); drawSvc(); }
+  function drawSvc() {
+    const order = d => (d + 6) % 7;   // Monday first, Sunday last
+    const sorted = l.services.slice().sort((a, b) => order(a.day) - order(b.day) || a.time.localeCompare(b.time));
+    const line = sv => {
+      const day = h("select", {}, ...Plan.DAY_NAME.map((d, i) => h("option", { value: i }, d)));
+      day.value = sv.day;
+      const time = h("input", { type: "time", value: sv.time });
+      const dk = h("select", { hidden: l.dakos.length < 2 }, ...l.dakos.map(d => h("option", { value: d.id }, d.name)));
+      dk.value = sv.dakoId || l.dakos[0].id;
+      const grp = h("select", {}, h("option", { value: "adult" }, "Adult"), h("option", { value: "pnk" }, "PNK"));
+      grp.value = sv.group || "adult";
+      const label = h("input", { type: "text", class: "rn", value: sv.label || "", placeholder: "Label (optional)" });
+      day.addEventListener("change", () => { sv.day = +day.value; saveLocale(); drawSvc(); });
+      time.addEventListener("change", () => { sv.time = time.value; saveLocale(); drawSvc(); });
+      dk.addEventListener("change", () => { sv.dakoId = dk.value; saveLocale(); });
+      grp.addEventListener("change", () => { sv.group = grp.value; sv.duties = Plan.defaultDuties(sv.group); saveLocale(); drawSvc(); });
+      if (!sv.duties) sv.duties = Plan.defaultDuties(sv.group);
+      label.addEventListener("change", () => { sv.label = label.value.trim(); saveLocale(); });
+      return h("div", { class: "rowed grp-" + (sv.group === "pnk" ? "pnk" : "adult") }, day, time, dk, grp, label, dutyChecks(sv.duties, () => { saveLocale(); drawSvc(); }),
+        h("button", { class: "btn icon danger", "aria-label": "Remove", onclick: () => { l.services = l.services.filter(x => x !== sv); saveLocale(); drawSvc(); } }, "✕"));
+    };
+    svcBox.replaceChildren();
+    for (const [weekend, title] of [[false, "Weekdays"], [true, "Weekends"]]) {
+      const part = sorted.filter(sv => isWeekend(sv.day) === weekend);
+      svcBox.append(h("h3", { class: "msec", style: "margin:10px 0 6px" }, title),
+        ...part.map(line), ...(part.length ? [] : [h("p", { class: "sub" }, "None yet.")]),
+        h("button", { class: "btn", onclick: () => addSvc(weekend) }, "+ Add " + (weekend ? "weekend" : "weekday") + " service"));
+    }
+  }
+  drawSvc();
+
+  const sg = l.signers;
+  const field = (obj, key, ph) => { const i = h("input", { type: "text", value: obj[key] || "", placeholder: ph, style: "width:100%" }); i.addEventListener("change", () => { obj[key] = i.value.trim(); saveLocale(); }); return i; };
+  const signer = (lab, obj, nameEg, titleEg) => [h("h3", { class: "msec", style: "margin:10px 0 6px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)" }, lab),
+    h("div", { class: "two" },
+      h("label", { class: "field" }, h("span", {}, "Name"), field(obj, "name", nameEg)),
+      h("label", { class: "field" }, h("span", {}, "Title"), field(obj, "title", titleEg)))];
+  box.append(h("div", { class: "card" }, h("h2", {}, "Suguan signatures"),
+    h("p", { class: "sub" }, "Printed at the end of this locale's Suguan: the name, underlined, with the title under it."),
+    ...signer("Naghanda:", sg.prepared, "e.g. Marie Jane C. Montemayor", "e.g. OIC Pangulo Mang-aawit"),
+    ...signer("Noted by:", sg.noted, "e.g. Bro. Christian Jezer Estacio", "e.g. Pastor")));
+
+  if (S.locales.length > 1) box.append(h("div", { class: "card" }, h("h2", {}, "Remove locale"),
+    h("p", { class: "sub" }, "Deletes " + l.name + " with its members and seat plans from this phone."),
+    h("button", { class: "btn danger", onclick: deleteLocale }, "Delete " + l.name)));
+}
+function drawPreview() {
+  const box = document.getElementById("previewBox");
+  if (!box || !draftLoft || Plan.validateLoft(draftLoft).length) { if (box) box.replaceChildren(); return; }
+  const g = loftGrid(draftLoft, id => h("div", { class: "slot preview" + (id === Plan.ORGANIST ? " organ" : "") },
+    h("div", { class: "num" }, id === Plan.ORGANIST ? "Organ" : String(Plan.layout(draftLoft).number[id]))));
+  box.replaceChildren(g);
+  // Sized by width only: the box grows with the number of rows.
+  sizeLoft(g, draftLoft, box.clientWidth - 16, Infinity, 52);
+}
+function addDako() {
+  const l = loc();
+  const name = h("input", { type: "text", placeholder: "e.g. Fairview" });
+  modal(h("div", { class: "dlg" }, h("h2", {}, "New chapel (Dako ng Pagsamba)"),
+    h("p", {}, "It starts with one row of 6 seats; design its loft after."),
+    h("label", { class: "field" }, h("span", {}, "Dako ng …"), name),
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        if (!name.value.trim()) { toast("Please enter a name."); return; }
+        const d = { id: uid(), name: name.value.trim().replace(/^dako ng\s+/i, ""), loft: { rows: [{ name: "Choir", middle: "none", seats: 6, sideRule: null }] } };
+        l.dakos.push(d); await saveLocale(); dakoPick = d.id; closeModal(); renderLocale();
+      } }, "Add"))));
+  setTimeout(() => name.focus(), 50);
+}
+async function deleteDako(d) {
+  const l = loc(), first = l.dakos.find(x => x !== d);
+  const svc = l.services.filter(x => x.dakoId === d.id).length;
+  if (!(await confirmBox("Remove Dako ng " + d.name + "?", (svc ? plural(svc, "weekly service") + " move to Dako ng " + first.name + ". " : "") + "Seat plans already made keep their loft.", "Remove"))) return;
+  l.dakos = l.dakos.filter(x => x !== d);
+  l.services.forEach(x => { if (x.dakoId === d.id) x.dakoId = first.id; });
+  await saveLocale(); dakoPick = first.id; renderLocale();
+}
+async function deleteLocale() {
+  const l = loc();
+  const nm = S.members.filter(m => m.localeId === l.id), np = S.plans.filter(p => p.localeId === l.id);
+  if (!(await confirmBox("Delete " + l.name + "?", "This removes " + plural(nm.length, "member") + " and " + plural(np.length, "seat plan") + " from this phone. It cannot be undone unless you have a backup.", "Delete"))) return;
+  for (const m of nm) await DB.del("members", m.id);
+  for (const p of np) await DB.del("plans", p.id);
+  await DB.del("locales", l.id);
+  S.members = S.members.filter(m => m.localeId !== l.id);
+  S.plans = S.plans.filter(p => p.localeId !== l.id);
+  S.locales = S.locales.filter(x => x !== l);
+  S.meta.localeId = S.locales[0].id; await DB.put("meta", S.meta);
+  show("plans");
+}
+
+/* ---------------- Suguan (printable assignment, legal paper) ----------------
+ * Copies the officers' Word form ("Nov. 25 and 28.docx"): one flowing document per print with the
+ * title and locale on top, one table per service (kept whole on a page), the signatures once at the end.
+ * Formatting taken from the file: Tahoma 12pt, title Arial Black 14pt, locale and date bold 14pt,
+ * date row shaded #F6C5AC, HVO "Sugo" name white on #C00000, starred names in red #EE0000,
+ * ½-pt black grid, column widths 0.58 / 2.77 / 0.79 / 0.59 / 1.38 / 1.40 in.
+ * Tahoma and Arial Black are Microsoft fonts: phones fall back to their own sans-serif.
+ */
+const SUGUAN_CSS = `
+.sg{font:12pt/1.15 Tahoma,"Segoe UI","DejaVu Sans",Roboto,Arial,sans-serif;color:#000;width:7.5in}
+/* One service per legal page; --rh (row height) and --fs (font size) are set per page to fill it. */
+.sg-page{font-size:var(--fs);break-after:page;page-break-after:always}
+.sg-page:last-child{break-after:auto;page-break-after:auto}
+.sg-t{width:100%;border-collapse:collapse;table-layout:fixed;break-inside:avoid;page-break-inside:avoid;margin:0}
+.sg-t td,.sg-t th{border:.6pt solid #000;padding:0 .075in;height:var(--rh);vertical-align:middle;overflow:hidden;white-space:nowrap;line-height:1.15}
+.sg-t th{font-weight:700;text-align:center;white-space:normal;padding:0 .03in;line-height:1.05;font-size:calc(var(--fs) * .78)}
+.sg-title td{text-align:center;font:900 calc(var(--fs) * 1.17)/1.25 "Arial Black","Arial",sans-serif}
+.sg-loc td{text-align:center;font-weight:700;font-size:calc(var(--fs) * 1.17)}
+.sg-date td{text-align:center;font-weight:700;font-size:calc(var(--fs) * 1.17);line-height:1.15;background:#F6C5AC;height:calc(var(--rh) * 2.2);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sg-sec td.n{text-align:center;font-weight:700}
+.sg-t td.c{text-align:center}
+.sg-t tr:not(.sg-title):not(.sg-loc):not(.sg-date) td:first-child{font-size:calc(var(--fs) * .8);padding:0 .02in}
+.sg-t td.b{font-weight:700}
+.sg-t td.star{color:#EE0000}
+.sg-t td.sugo{background:#C00000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sg-foot{font:700 calc(var(--fs) * 1.17)/1.2 Tahoma,"Segoe UI","DejaVu Sans",Roboto,Arial,sans-serif;break-inside:avoid;page-break-inside:avoid;padding-top:calc(var(--rh) * .8);display:grid;grid-template-columns:1fr 1fr;column-gap:.5in}
+.sg-foot .gap{height:calc(var(--rh) * 2)}
+.sg-foot .sig{display:inline-block;text-align:center}
+.sg-foot .nm{text-decoration:underline;text-transform:uppercase;text-align:left}
+`;
+/** Column widths in inches; a column that is switched off gives its width to the names. */
+function suguanCols(opt) {
+  const cols = [["no", .58], ["name", 2.77], ["pg", .79], ["kap", .59], ["sig1", 1.38], ["sig2", 1.40]]
+    .filter(([k]) => (k !== "pg" || opt.prk) && (k !== "kap" || opt.kap));
+  const spare = 7.5 - cols.reduce((a, c) => a + c[1], 0);
+  return cols.map(([k, w]) => [k, k === "name" ? w + spare : w]);
+}
+function suguanTable(p, members, first, localeName, opt) {
+  const b = Plan.suguanBlock(p, members, opt);
+  const cols = suguanCols(opt), n = cols.length;
+  const d = dateObj(p.date);
+  const date = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  const when = Plan.DAY_NAME[d.getDay()] + (p.time ? "&nbsp;&nbsp; " + esc(fmtTime(p.time)) : "");
+  const cells = (no, x, nameCls) => cols.map(([k]) =>
+    k === "no" ? `<td class="c">${esc(no)}</td>`
+    : k === "name" ? `<td class="${[nameCls, x && x.star ? "star" : ""].join(" ").trim()}">${x ? (x.trainee ? "*" : "") + esc(x.name) + (x.star ? " &nbsp;*" : "") : ""}</td>`
+    : k === "pg" ? `<td class="c b">${x ? esc(x.prkGrp) : ""}</td>`
+    : k === "kap" ? `<td class="c b">${x ? esc(x.kap) : ""}</td>` : "<td></td>").join("");
+  const row = (no, x, nameCls) => `<tr>${cells(no, x, nameCls)}</tr>`;
+  const blank = () => `<tr>${cols.map(() => "<td></td>").join("")}</tr>`;
+  const sec = t => blank() + `<tr class="sg-sec">${cols.map(([k]) => k === "name" ? `<td class="n">${esc(t)}</td>` : "<td></td>").join("")}</tr>`;
+  const heads = { no: "BLG.", pg: "PRK-GRP", kap: "KAP", sig1: "PAGTANGGAP", sig2: "PAGTUPAD" };
+  let html = `<table class="sg-t"><colgroup>${cols.map(([, w]) => `<col style="width:${w.toFixed(3)}in">`).join("")}</colgroup>`;
+  if (first) html += `<tr class="sg-title"><td colspan="${n}">${esc((opt.title || SG_TITLE).toUpperCase())}</td></tr><tr class="sg-loc"><td colspan="${n}">${esc(localeName.toUpperCase())}</td></tr>`;
+  html += `<tr class="sg-date"><td colspan="${n}">${esc(date)}<br>${when}</td></tr>`;
+  const rows = b.rows.length ? b.rows : [{ name: Plan.layout(p.loft).rows[0].name, people: [] }];
+  rows.forEach((r, i) => {
+    if (i === 0) html += `<tr>${cols.map(([k]) => `<th>${k === "name" ? esc(r.name.toUpperCase()) : heads[k]}</th>`).join("")}</tr>`;
+    else html += sec(r.name.toUpperCase());
+    r.people.forEach(x => (html += row(x.no + ".", x, "b")));
+  });
+  const L = Plan.layout(p.loft);   // only the duties this service has
+  if (L.panel.includes(Plan.HVO)) html += sec("HYMN VIDEO OPERATOR") + row("Sugo", b.hvo, "sugo") + row("Res", b.hvoRes, "b");
+  if (L.orgSlot || L.reserba.includes(Plan.ORG_RES)) html += sec("ORGANISTA") + (L.orgSlot ? row("Sugo", b.org, "") : "") + (L.reserba.includes(Plan.ORG_RES) ? row("Res", b.orgRes, "") : "");
+  return html + "</table>";
+}
+function suguanFoot(l) {
+  const s = l.signers || { prepared: {}, noted: {} };
+  const sig = (lab, x) => `<div>${esc(lab)}</div><div class="gap"></div><div class="sig"><div class="nm">${esc(x.name || "")}</div><div>${esc(x.title || "")}</div></div>`;
+  // Side by side, so the signatures fit under the last service without shrinking its table much.
+  return `<div class="sg-foot"><div>${sig("Naghanda:", s.prepared)}</div><div>${sig("Noted by:", s.noted)}</div></div>`;
+}
+/* PNK Suguan, copied from "SUGUAN NG MANG PNK.docx": letter paper, Calibri 12pt, one table per service
+ * (title, PAGSAMBA NG KABATAAN, DAKO NG …, PETSA), lines numbered to at least 13, the organist,
+ * and the NOTA line. Title, chapel and heading rows #E2EFDA; the ORGANISTA row #D9F2D0. */
+const PNK_CSS = `
+.pk{font:12pt/1.2 Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif;color:#000;width:7.7in}
+.pk-page{font-size:var(--fs);break-after:page;page-break-after:always}
+.pk-page:last-child{break-after:auto;page-break-after:auto}
+.pk-t{width:100%;border-collapse:collapse;table-layout:fixed;break-inside:avoid;page-break-inside:avoid;margin:0}
+.pk-t td{border:.6pt solid #000;padding:0 .075in;height:var(--rh);vertical-align:middle;white-space:nowrap;overflow:hidden}
+.pk-t .hd td,.pk-t .th td{text-align:center}
+.pk-t .th td{white-space:normal;line-height:1.05;height:calc(var(--rh) * 1.6);font-size:calc(var(--fs) * .78);padding:0 .03in}
+.pk-t .nota td{height:calc(var(--rh) * 2)}
+.pk-t tr:not(.hd):not(.nota) td:first-child{font-size:calc(var(--fs) * .8);padding:0 .02in}
+.pk-t .g1 td{background:#E2EFDA;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pk-t .g2 td{background:#D9F2D0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pk-t .nota td{white-space:normal;padding:.03in .075in}
+`;
+const PNK_DAY = ["LINGGO", "LUNES", "MARTES", "MIYERKULES", "HUWEBES", "BIYERNES", "SABADO"];
+function pnkTable(p, members, opt) {
+  const b = Plan.suguanBlock(p, members, opt);
+  const people = b.rows.flatMap(r => r.people);
+  const d = dateObj(p.date), dk = dakoOf(p);
+  const [hh, mm] = (p.time || "").split(":").map(Number);
+  const time = p.time ? " " + ((hh % 12) || 12) + ":" + String(mm).padStart(2, "0") + " " + (hh < 12 ? "A.M." : "P.M.") : "";
+  const date = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase();
+  // ORAS NG PAGDATING and PANSIN can be left off; their width goes to the names.
+  const all = [["BLG", 861], ["PANGALAN", 3246], ["LAGDA SA PAGTANGGAP", 2259], ["LAGDA SA PAGTUPAD", 2093], ["ORAS NG PAGDATING", 1597], ["PANSIN", 1284]];
+  const cols = all.filter(([k]) => (k !== "ORAS NG PAGDATING" || opt.oras !== false) && (k !== "PANSIN" || opt.pansin !== false));
+  const tot = all.reduce((a, c) => a + c[1], 0), spare = tot - cols.reduce((a, c) => a + c[1], 0), n = cols.length;
+  const widths = cols.map(([k, w]) => (k === "PANGALAN" ? w + spare : w));
+  const span = t => `<td colspan="${n}">${t}</td>`;
+  const blanks = "<td></td>".repeat(n - 2);
+  const line = (no, name) => `<tr><td>${esc(no)}</td><td>${esc(name)}</td>${blanks}</tr>`;
+  let html = `<table class="pk-t"><colgroup>${widths.map(w => `<col style="width:${(w / tot * 100).toFixed(2)}%">`).join("")}</colgroup>`;
+  html += `<tr class="hd g1">${span(esc((opt.title || PNK_TITLE).toUpperCase()))}</tr><tr class="hd">${span("PAGSAMBA NG KABATAAN")}</tr>`;
+  html += `<tr class="hd g1">${span("DAKO NG " + esc((dk ? dk.name : "").toUpperCase()))}</tr><tr class="hd">${span("PETSA: " + esc(date) + " (" + PNK_DAY[d.getDay()] + ")" + esc(time))}</tr>`;
+  html += `<tr class="th g1">${cols.map(([t]) => `<td>${t}</td>`).join("")}</tr>`;
+  for (let i = 0; i < Math.max(13, people.length); i++) { const x = people[i]; html += line(i + 1, x ? (x.trainee ? "*" : "") + x.name : ""); }
+  const L = Plan.layout(p.loft);
+  if (L.orgSlot || L.reserba.includes(Plan.ORG_RES)) html += `<tr class="g2"><td></td><td>ORGANISTA:</td>${blanks}</tr>`
+    + (L.orgSlot ? line("Sugo", b.org ? b.org.name : "") : "") + (L.reserba.includes(Plan.ORG_RES) ? line("Res", b.orgRes ? b.orgRes.name : "") : "");
+  return html + `<tr class="nota">${span("NOTA: Kapag hindi nakapag-ensayo o nakatupad ay gumawa kaagad ng salaysay at dalhin sa susunod na ensayo.")}</tr></table>`;
+}
+/** PNK Suguan: each service on its own legal page, all pages the same size (set by the longest). */
+function pnkHtml(plans, opt) {
+  const members = byId();
+  const units = plans.map(p => {
+    const b = Plan.suguanBlock(p, members, opt), L = Plan.layout(p.loft);
+    const n = Math.max(13, b.rows.reduce((a, r) => a + r.people.length, 0));
+    const org = L.orgSlot || L.reserba.includes(Plan.ORG_RES) ? 1 + (L.orgSlot ? 1 : 0) + (L.reserba.includes(Plan.ORG_RES) ? 1 : 0) : 0;
+    return 4 + 1.6 + n + org + 2 + 1.5;   // +1.5: the NOTA and heading rows wrap taller than counted
+  });
+  const sz = pageSize(Math.min(...units.map(u => PAGE_PT / u)));
+  const style = '--rh:' + sz.rh.toFixed(2) + 'pt;--fs:' + sz.fs.toFixed(2) + 'pt';
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Suguan PNK</title><style>@page{size:8.5in 14in;margin:.5in .4in}html,body{margin:0;background:#fff}${PNK_CSS}</style></head><body><div class="pk">${plans.map(p => '<div class="pk-page" style="' + style + '">' + pnkTable(p, members, opt) + "</div>").join("")}</div>${FIT_CELLS}</body></html>`;
+}
+/* ---------------- duty summary: who serves where, set by set ----------------
+ * For the week on screen: one table per set (Adult weekdays, Adult weekend, PNK weekdays, PNK weekend,
+ * then any other special services), every member of that choir down the side, the set's services across.
+ * A cell is the role; Total counts singing, organ and HVO (reserbas are shown but not counted).
+ * Rows with 2 or more are shaded. Legal paper, printed or saved as PDF like the Suguan. */
+const DS_CSS = `
+.ds{font:10.5pt/1.25 Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif;color:#000}
+.ds h1{font-size:15pt;margin:0 0 2pt}.ds .sub{margin:0 0 10pt;color:#444}
+.ds h2{font-size:12pt;margin:12pt 0 4pt}
+.ds table{width:100%;border-collapse:collapse;table-layout:fixed;break-inside:auto}
+.ds th,.ds td{border:.6pt solid #000;padding:2pt 4pt;vertical-align:middle}
+.ds th{background:#E2EFDA;font-weight:700;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ds td.c{text-align:center}.ds td.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds tr.multi td{background:#FCE4C4;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ds tr.multi3 td{background:#F4B4B4;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ds .key{display:inline-block;width:10pt;height:10pt;vertical-align:-1pt;border:.6pt solid #000;margin:0 2pt 0 6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ds tr.none td{color:#888}
+.ds thead{display:table-header-group}.ds tr{break-inside:avoid}
+`;
+function dutyRole(p, id) {
+  const L = Plan.layout(p.loft), out = [];
+  const seat = L.singer.find(s => p.seats[s] === id);
+  if (seat) out.push(L.rows[L.rowOf[seat]].name);
+  if (p.seats[Plan.ORGANIST] === id) out.push("Organ");
+  if (p.seats[Plan.HVO] === id) out.push("HVO");
+  if (p.seats[Plan.HVO_RES] === id) out.push("HVO Res");
+  if (p.seats[Plan.ORG_RES] === id) out.push("Org Res");
+  return out.join(" + ");
+}
+function dutySummaryHtml(mon) {
+  const l = loc(), sun = addDays(mon, 6), members = locMembers();
+  const plans = locPlans().filter(p => p.date >= mon && p.date <= sun).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+  const sets = [];
+  for (const g of ["adult", "pnk"]) for (const part of ["weekdays", "weekend"]) {
+    const ps = plans.filter(p => Plan.inSets(p) && Plan.groupOf(p) === g && Plan.setKey(p).split("|")[1] === part);
+    if (ps.length) sets.push({ title: (g === "pnk" ? "PNK" : "Adult choir") + " — " + (part === "weekend" ? "Weekend" : "Weekdays"), group: g, plans: ps });
+  }
+  for (const g of ["adult", "pnk"]) {
+    const ps = plans.filter(p => !Plan.inSets(p) && Plan.groupOf(p) === g);
+    if (ps.length) sets.push({ title: (g === "pnk" ? "PNK" : "Adult choir") + " — Special services", group: g, plans: ps, special: true });
+  }
+  const head = p => esc(p.serviceId ? Plan.DAY_NAME[dateObj(p.date).getDay()].slice(0, 3) + " " + dateObj(p.date).getDate() : planTitle(p)) + "<br>" + esc((p.serviceId ? "" : Plan.DAY_NAME[dateObj(p.date).getDay()].slice(0, 3) + " ") + fmtTime(p.time));
+  const body = sets.map(set => {
+    const visitors = S.members.filter(m => m.localeId !== l.id && set.plans.some(p => dutyRole(p, m.id)));
+    const people = [...sortMembers(members.filter(m => Plan.inGroup(m, set.group))), ...sortMembers(visitors)];
+    const rows = people.map(m => {
+      const cells = set.plans.map(p => dutyRole(p, m.id));
+      const n = set.plans.filter(p => Plan.assignedIds(p).has(m.id)).length;
+      return `<tr class="${n >= 3 && !set.special ? "multi3" : n >= 2 && !set.special ? "multi" : n === 0 && !cells.some(Boolean) ? "none" : ""}"><td class="n">${esc(Plan.formalName(m))}${m.localeId !== l.id ? ` <i>(${esc(shortLoc(m.localeId))})</i>` : ""}</td><td class="c">${esc(m.voice || "")}</td>${cells.map(c => `<td class="c">${esc(c)}</td>`).join("")}<td class="c">${n}</td></tr>`;
+    }).join("");
+    const w = Math.max(9, Math.floor(62 / set.plans.length));
+    return `<h2>${esc(set.title)}</h2><table><colgroup><col style="width:28%"><col style="width:6%">${set.plans.map(() => `<col style="width:${w}%">`).join("")}<col style="width:6%"></colgroup>
+      <thead><tr><th>Member</th><th>Voice</th>${set.plans.map(p => `<th>${head(p)}</th>`).join("")}<th>Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }).join("") || "<p>No seat plans this week yet.</p>";
+  const range = dateObj(mon).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + " – " + dateObj(sun).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Duty summary</title><style>@page{size:8.5in 14in;margin:.5in}html,body{margin:0;background:#fff}${DS_CSS}</style></head><body><div class="ds">
+    <h1>Duty summary — ${esc(l.name)}</h1><p class="sub">${esc(range)}. Total counts singing, organ and HVO; reserbas are shown but not counted. In the same set:<span class="key" style="background:#FCE4C4"></span>2 assignments<span class="key" style="background:#F4B4B4"></span>3 or more.</p>${body}</div>${FIT_CELLS}</body></html>`;
+}
+/** Prints a document (legal paper), or shares it as a PDF file straight to Messenger, Drive, email… */
+function outputDoc(html, job, how) {
+  if (how === "share" && NATIVE && NATIVE.sharePdf) { NATIVE.sharePdf(html, job + ".pdf", job); toast("Making the PDF…"); return; }
+  if (how === "images" && NATIVE && NATIVE.shareImages) { NATIVE.shareImages(html, job, job); toast("Making the pictures…"); return; }
+  if (NATIVE && NATIVE.printPage) return NATIVE.printPage(html, job, "legal");
+  if (NATIVE && NATIVE.printHtml) return NATIVE.printHtml(html, job);
+  const w = window.open("");
+  if (w) { w.document.write(html); w.document.close(); setTimeout(() => w.print(), 300); } else toast("Allow pop-ups to print.");
+}
+/*
+ * Preview: the document as it will print, page by page on legal-size sheets, before printing or sharing it.
+ * The same HTML goes to the printer or the PDF; only the preview adds the grey desk and the page sheets.
+ */
+const PREVIEW_CSS = `@media screen{
+html,body{background:#8A8592!important}body{padding:14px 0 40px}
+.sg-page,.pk-page,.ds{box-sizing:border-box;width:8.5in;min-height:14in;margin:0 auto 18px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.sg-page,.pk-page{overflow:hidden}
+.sg-page{padding:.5in}.pk-page{padding:.5in .4in}.ds{padding:.5in}
+.sg,.pk{width:auto}}`;
+let PREVIEW = null;
+function previewDoc(html, job, title) {
+  // Fit a legal sheet (8.5 in = 816 px) to the screen width.
+  const fit = "<script>document.documentElement.style.zoom=Math.min(1,(innerWidth-24)/816)<\/script>";
+  const frame = h("iframe", { class: "pv-frame", title: "Preview" });
+  frame.srcdoc = html.replace("</style>", PREVIEW_CSS + "</style>").replace("</body>", fit + "</body>");
+  const close = () => { el.remove(); PREVIEW = null; };
+  const el = h("div", { class: "pv" },
+    h("div", { class: "bar" },
+      h("button", { class: "btn icon", "aria-label": "Back", onclick: close }, "‹"),
+      h("h1", {}, title),
+      NATIVE && NATIVE.shareImages ? h("button", { class: "btn", onclick: () => { close(); outputDoc(html, job, "images"); } }, "Share images") : null,
+      NATIVE && NATIVE.sharePdf ? h("button", { class: "btn", onclick: () => { close(); outputDoc(html, job, "share"); } }, "Share PDF") : null,
+      // In a browser (laptop, iPad) the preview prints itself: a new window would be blocked as a pop-up.
+      // The browser's print dialog also offers "Save as PDF".
+      h("button", { class: "btn primary", onclick: () => {
+        if (!NATIVE) { try { frame.contentWindow.focus(); frame.contentWindow.print(); return; } catch (_) { /* fall through */ } }
+        close(); outputDoc(html, job, "print");
+      } }, NATIVE ? "Print" : "Print / Save PDF")),
+    frame);
+  document.body.append(el);
+  PREVIEW = { close };
+}
+function dutySummary(mon) {
+  previewDoc(dutySummaryHtml(mon), "Duty summary " + loc().name + " " + mon, "Duty summary");
+}
+/*
+ * Page fitting (legal paper, 13 in of usable height). Each table's height is counted in rows: a normal row
+ * is 1, the title and locale rows 1.3, the date row 2.2, the heading 1.4, a section break (blank + label) 2.
+ * The longest service sets one row height (and font) for every page, so all pages look alike; only the
+ * last table shrinks if it must, to make room for the signatures (side by side, about 6.5 rows tall).
+ */
+const PAGE_PT = 13 * 72 * 0.975;   // usable height in points, with a little slack for borders and wrapping
+function suguanUnits(p, members, opt) {
+  const b = Plan.suguanBlock(p, members, opt), L = Plan.layout(p.loft);
+  const rows = b.rows.length ? b.rows : [{ people: [] }];
+  let u = 1.3 + 1.3 + 2.2 + 1.4 + rows.reduce((a, r, i) => a + r.people.length + (i ? 2 : 0), 0);
+  if (L.panel.includes(Plan.HVO)) u += 4;
+  if (L.orgSlot || L.reserba.includes(Plan.ORG_RES)) u += 2 + (L.orgSlot ? 1 : 0) + (L.reserba.includes(Plan.ORG_RES) ? 1 : 0);
+  return u;
+}
+/** Row height and font size in points; the font follows the row height, within 11-20 pt. */
+const pageSize = rh => { const r = Math.min(34, rh); return { rh: r, fs: Math.max(11, Math.min(20, r * 0.62)) }; };
+/** One Suguan: each chosen service on its own legal page, in date order; the signatures under the last one. */
+function suguanHtml(plans, opt) {
+  const l = loc(), members = byId();
+  const units = plans.map(p => suguanUnits(p, members, opt));
+  const base = Math.min(...units.map(u => PAGE_PT / u));
+  const body = plans.map((p, i) => {
+    const last = i === plans.length - 1;
+    const sz = pageSize(last ? Math.min(base, PAGE_PT / (units[i] + 6.5)) : base);
+    return '<div class="sg-page" style="--rh:' + sz.rh.toFixed(2) + 'pt;--fs:' + sz.fs.toFixed(2) + 'pt">'
+      + suguanTable(p, members, true, l.name, opt) + (last ? suguanFoot(l) : "") + "</div>";
+  }).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Suguan</title><style>@page{size:8.5in 14in;margin:.5in}html,body{margin:0;background:#fff}${SUGUAN_CSS}</style></head><body><div class="sg">${body}</div>${FIT_CELLS}</body></html>`;
+}
+/*
+ * Shrinks any text that is wider than its table cell (printing from a laptop uses the real Tahoma, which is
+ * wider than the phone's Roboto, so a long name would be cut off). Runs in browsers; the Android print view
+ * runs no scripts and does not need it.
+ */
+const FIT_CELLS = `<script>(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  for (const c of document.querySelectorAll("td,th")) {
+    let f = parseFloat(getComputedStyle(c).fontSize), n = 0;
+    while (c.scrollWidth > c.clientWidth + 1 && f > 7 && n++ < 40) { f -= 0.5; c.style.fontSize = f + "px"; }
+  }
+})<\/script>`;
+const SG_TITLE = "Suguan sa Pagsamba (Mang-aawit)", PNK_TITLE = "Suguan ng Mang-aawit";
+function suguanDialog(from0, to0) {
+  const l = loc();
+  const opt = Object.assign({ prk: true, kap: true, oras: true, pansin: true, trainees: false, group: "adult" }, S.meta.suguan);
+  const from = h("input", { type: "date", value: typeof from0 === "string" ? from0 : weekStart(S.week) });
+  const to = h("input", { type: "date", value: typeof to0 === "string" ? to0 : addDays(weekStart(S.week), 6) });
+  const prk = h("input", { type: "checkbox", checked: opt.prk });
+  const kap = h("input", { type: "checkbox", checked: opt.kap });
+  const trainees = h("input", { type: "checkbox", checked: opt.trainees });
+  const grpSeg = h("div", { class: "seg" });
+  const oras = h("input", { type: "checkbox", checked: opt.oras });
+  const pansin = h("input", { type: "checkbox", checked: opt.pansin });
+  const adultCols = h("div", { class: "checks" }, h("label", {}, prk, "PRK-GRP"), h("label", {}, kap, "KAP"));
+  const pnkCols = h("div", { class: "checks" }, h("label", {}, oras, "Oras ng Pagdating"), h("label", {}, pansin, "Pansin"));
+  const cols = h("div", { class: "field" }, h("span", {}, "Columns to print"), adultCols, pnkCols);
+  const drawGrp = () => {
+    grpSeg.replaceChildren(...Object.keys(Plan.GROUPS).map(k => h("button", { class: opt.group === k ? "on" : "", onclick: () => { opt.group = k; drawGrp(); upd(); } }, k === "pnk" ? "PNK" : "Adult choir")));
+    adultCols.hidden = opt.group === "pnk"; pnkCols.hidden = opt.group !== "pnk";
+    title.placeholder = (opt.group === "pnk" ? PNK_TITLE : SG_TITLE).toUpperCase();
+  };
+  const info = h("div", { class: "field" });
+  const title = h("input", { type: "text", value: "" });   // for this print only; empty = the usual title
+  const chosen = () => locPlans().filter(p => Plan.groupOf(p) === opt.group && p.date >= from.value && p.date <= to.value).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const upd = () => {
+    const list = chosen();
+    const days = [...new Set(list.map(p => p.date))];
+    info.replaceChildren(h("span", {}, list.length ? plural(list.length, "service") + " to print" : "Services"),
+      list.length ? h("div", { class: "sg-days" }, ...days.map(d => h("div", { class: "sg-day" },
+        h("b", {}, fmtShort(d)),
+        h("div", { class: "sg-pills" }, ...list.filter(p => p.date === d).map(p =>
+          h("span", { class: "sg-pill grp-" + Plan.groupOf(p) }, fmtTime(p.time) || "No time", p.serviceId ? null : h("small", {}, planTitle(p))))))))
+        : h("p", { style: "margin:0" }, "No seat plans in these dates."));
+  };
+  [from, to].forEach(x => x.addEventListener("change", upd));
+  drawGrp(); upd();
+  modal(h("div", { class: "dlg" }, h("h2", {}, "Suguan sa pagsamba"),
+    h("div", { class: "two" }, h("label", { class: "field" }, h("span", {}, "From"), from), h("label", { class: "field" }, h("span", {}, "To"), to)),
+    h("div", { class: "field" }, h("span", {}, "Choir"), grpSeg),
+    info,
+    h("label", { class: "field" }, h("span", {}, "Title (optional, this print only)"), title),
+    cols,
+    h("div", { class: "checks", style: "margin-bottom:8px" }, h("label", {}, trainees, "Include trainees (*)")),
+    !((l.signers || {}).prepared || {}).name ? h("p", {}, "Tip: set the Pangulo Mang-aawit and Pastor names in Locale settings.") : null,
+    h("div", { class: "actions" }, h("button", { class: "btn", onclick: closeModal }, "Cancel"),
+      h("button", { class: "btn primary", onclick: () => go() }, "Preview"))));
+  async function go() {
+        const list = chosen();
+        if (!list.length) { toast("No seat plans in these dates."); return; }
+        S.meta.suguan = { prk: prk.checked, kap: kap.checked, oras: oras.checked, pansin: pansin.checked, trainees: trainees.checked, group: opt.group };
+        await DB.put("meta", S.meta);
+        const pnk = opt.group === "pnk";
+        const o = Object.assign({}, S.meta.suguan, { title: title.value.trim() });
+        const html = pnk ? pnkHtml(list, o) : suguanHtml(list, o);
+        const job = "Suguan " + (pnk ? "PNK " : "") + l.name + " " + list[0].date + (list[list.length - 1].date !== list[0].date ? " to " + list[list.length - 1].date : "");
+        closeModal();
+        previewDoc(html, job, "Suguan" + (pnk ? " · PNK" : "") + " · " + fmtShort(list[0].date) + (list[list.length - 1].date !== list[0].date ? " – " + fmtShort(list[list.length - 1].date) : ""));
+  }
+}
+
+/* ---------------- dialogs ---------------- */
+let modalClose = null;
+function modal(content, onClose) {
+  const scrim = h("div", { class: "scrim", onpointerdown: e => { if (e.target === scrim) closeModal(); } }, content);
+  $("#modal").replaceChildren(scrim);
+  modalClose = onClose || null;
+}
+function closeModal() {
+  if (!$("#modal").firstChild) return false;
+  $("#modal").replaceChildren();
+  const f = modalClose; modalClose = null;
+  if (f) f();
+  return true;
+}
+function confirmBox(title, text, ok) {
+  return new Promise(res => {
+    let answered = false;
+    modal(h("div", { class: "dlg" }, h("h2", {}, title), h("p", {}, text),
+      h("div", { class: "actions" },
+        h("button", { class: "btn", onclick: () => closeModal() }, "Cancel"),
+        h("button", { class: "btn primary", style: "background:var(--danger);border-color:var(--danger);color:#fff", onclick: () => { answered = true; closeModal(); } }, ok))),
+      () => res(answered));
+  });
+}
+
+/* ---------------- picture of the plan (share / print) ---------------- */
+function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function fitText(g, text, maxW, size, weight, family) {
+  let s = size;
+  for (; s > 13; s--) { g.font = weight + " " + s + "px " + family; if (g.measureText(text).width <= maxW) return text; }
+  let t = text;
+  while (t.length > 1 && g.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+  return t + "…";
+}
+async function planImage() {
+  await document.fonts.ready;
+  const p = S.plan, members = byId(), sum = Plan.summary(p.seats, members, p.loft), L = Plan.layout(p.loft);
+  const movers = new Set(Plan.activeMovers(p));
+  const photos = {};
+  for (const s of L.all) { const m = members[p.seats[s]]; if (m && m.photo && !photos[m.id]) photos[m.id] = await loadImg(m.photo); }
+  const SW = 124, SH = 178, G = 12, OW = 150, M = 60, LBL = 46;
+  const BODY = "'Atkinson Hyperlegible',sans-serif", DISP = "'Bricolage Grotesque',sans-serif";
+  const OWx = L.hasSplit ? OW + G : 0;
+  const splitW = (L.maxLeft + L.maxRight) * (SW + G) + OWx, wholeW = L.maxWhole * (SW + G) - G;
+  const gridW = Math.max(splitW, wholeW);
+  const W = Math.max(1500, gridW + 2 * M), x0 = (W - splitW) / 2, mid = x0 + L.maxLeft * (SW + G);
+  const duties = L.panel;
+  const top = 190, rowH = LBL + SH, gridH = L.rows.length * rowH;
+  const DW = 420, DH = 104;
+  const H = top + gridH + (duties.length ? 60 + DH : 0) + 110;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H);   // white: it gets printed
+  g.textBaseline = "alphabetic"; g.textAlign = "left";
+  g.fillStyle = "#221D2E"; g.font = "700 52px " + DISP; g.fillText(planTitle(p), M, 96);
+  g.fillStyle = "#6E6880"; g.font = "400 28px " + BODY; const pl = S.locales.find(l => l.id === p.localeId);
+  const pd = dakoOf(p);
+  g.fillText((pl ? pl.name + " · " : "") + (pd && pl.dakos.length > 1 ? "Dako ng " + pd.name + " · " : "") + planWhen(p), M, 138);
+
+  const avatarAt = (m, cx, cy, r, color) => {
+    g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.closePath();
+    const img = m && photos[m.id];
+    if (img) { g.clip(); g.drawImage(img, cx - r, cy - r, r * 2, r * 2); }
+    else { g.fillStyle = color; g.fill(); g.fillStyle = "#fff"; g.font = "700 " + Math.round(r * .8) + "px " + BODY; g.textAlign = "center"; g.fillText(initials(m.name), cx, cy + r * .28); }
+    g.restore();
+  };
+  const seat = (slot, x, y, w, hgt) => {
+    const m = members[p.seats[slot]], isOrg = slot === Plan.ORGANIST;
+    const color = isOrg ? VHEX.ORG : m ? (VHEX[m.voice] || VHEX.N) : "#CFC8BC";
+    roundRect(g, x, y, w, hgt, 18);
+    g.fillStyle = isOrg ? "#FBF3E2" : m ? "#FFFFFF" : "#F1EDE6"; g.fill();
+    g.lineWidth = isOrg ? 5 : 4; g.strokeStyle = isOrg ? VHEX.GOLD : color;
+    if (!m && !isOrg) g.setLineDash([10, 8]);
+    g.stroke(); g.setLineDash([]);
+    g.textAlign = "center";
+    const cy = y + hgt / 2 - SH / 2;
+    if (!m) {
+      g.fillStyle = isOrg ? VHEX.GOLD : "#A39DB3"; g.font = "700 " + (isOrg ? 22 : 36) + "px " + BODY;
+      g.fillText(isOrg ? "ORGANIST" : String(L.number[slot]), x + w / 2, y + hgt / 2 + 10);
+      return;
+    }
+    avatarAt(m, x + w / 2, cy + 58, 42, color);
+    g.fillStyle = "#221D2E";
+    g.fillText(fitText(g, shortName(m), w - 14, 22, "700", BODY), x + w / 2, cy + 128);
+    g.fillStyle = "#6E6880"; g.fillText(fitText(g, m.surname || "", w - 14, 17, "400", BODY), x + w / 2, cy + 150);
+    g.fillStyle = color; g.font = "700 15px " + BODY; g.fillText(isOrg ? "ORGANIST" : (Plan.VOICE_NAME[m.voice] || "").toUpperCase(), x + w / 2, cy + 171);
+    const tags = [];
+    if (!isOrg && p.seats[Plan.HVO_RES] === m.id) tags.push(["HVO-R", VHEX.HVO]);
+    if (!isOrg && movers.has(m.id)) tags.push(["★", VHEX.GOLD]);
+    if (m.trainee) tags.push(["*", "#6E6880"]);
+    let tx = x - 6;
+    for (const [t, col] of tags) { g.font = "700 15px " + BODY; const tw = g.measureText(t).width + 12; roundRect(g, tx, y - 12, tw, 24, 8); g.fillStyle = col; g.fill(); g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(t, tx + 6, y + 5); tx += tw + 4; g.textAlign = "center"; }
+  };
+  L.rows.forEach((r, i) => {
+    const y = top + i * rowH + LBL;
+    g.fillStyle = "#6E6880"; g.font = "700 20px " + BODY; g.textAlign = "center";
+    const underOrgan = L.organ && i > L.organ.from && i <= L.organ.to;
+    g.fillText(r.name.toUpperCase(), underOrgan ? (x0 + mid) / 2 : W / 2, y - 14);
+    if (r.whole.length) { const wx = (W - (r.whole.length * (SW + G) - G)) / 2; r.whole.forEach((s, k) => seat(s, wx + k * (SW + G), y, SW, SH)); return; }
+    r.left.forEach((s, k) => seat(s, mid - (r.left.length - k) * (SW + G), y, SW, SH));
+    r.right.forEach((s, k) => seat(s, mid + OW + G + k * (SW + G), y, SW, SH));
+    if (r.middle === "aisle") { g.strokeStyle = "#D8D1C5"; g.lineWidth = 3; g.setLineDash([10, 8]); [mid + OW * .3, mid + OW * .7].forEach(ax => { g.beginPath(); g.moveTo(ax, y); g.lineTo(ax, y + SH); g.stroke(); }); g.setLineDash([]); }
+  });
+  if (L.orgSlot) { const y1 = top + L.organ.from * rowH + LBL, y2 = top + L.organ.to * rowH + LBL + SH; seat(Plan.ORGANIST, mid, y1, OW, y2 - y1); }
+
+  let y = top + gridH + 30;
+  const dx0 = (W - (duties.length * DW + (duties.length - 1) * 24)) / 2;
+  g.fillStyle = "#6E6880"; g.font = "700 20px " + BODY; g.textAlign = "center"; if (duties.length) g.fillText("DUTIES", W / 2, y);
+  y += 14;
+  duties.forEach((s, i) => {
+    const m = members[p.seats[s]], color = s.startsWith("HVO") ? VHEX.HVO : VHEX.ORG, bx = dx0 + i * (DW + 24);
+    roundRect(g, bx, y, DW, DH, 18); g.fillStyle = m ? "#FFFFFF" : "#FFF4E0"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = m ? color : "#E0A030"; if (!m) g.setLineDash([10, 8]); g.stroke(); g.setLineDash([]);
+    if (m) avatarAt(m, bx + 56, y + DH / 2, 36, VHEX[m.voice] || VHEX.N);
+    g.textAlign = "left"; g.fillStyle = color; g.font = "700 17px " + BODY; g.fillText(L.label[s].toUpperCase(), bx + (m ? 106 : 24), y + 42);
+    g.fillStyle = m ? "#221D2E" : "#B07A10";
+    g.fillText(fitText(g, m ? m.name : "Not set", DW - (m ? 124 : 40), 26, "700", BODY), bx + (m ? 106 : 24), y + 76);
+  });
+  y += duties.length ? DH + 52 : 30;
+  g.textAlign = "center"; g.font = "400 22px " + BODY; g.fillStyle = "#6E6880";
+  g.fillText(Plan.VOICES.map(v => Plan.VOICE_NAME[v] + " " + sum.voices[v]).join("   ·   ") + "   ·   " + sum.filled + " of " + sum.seats + " seats filled" + (movers.size ? "   ·   ★ moves if the secondary loft is short" : ""), W / 2, y);
+  return c.toDataURL("image/png");
+}
+const fileBase = () => ("choir-loft-" + (S.plan.date || todayISO()) + "-" + (S.plan.time || "").replace(":", "") + "-" + planTitle(S.plan)).replace(/[^A-Za-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/-+$/, "");
+$("#shareBtn").onclick = async () => {
+  const url = await planImage();
+  if (NATIVE) NATIVE.share(url.split(",")[1], fileBase() + ".png", "image/png", planTitle(S.plan) + " seat plan");
+  else download(url, fileBase() + ".png");
+};
+$("#printBtn").onclick = async () => {
+  const url = await planImage();
+  if (NATIVE) NATIVE.print(url.split(",")[1], planTitle(S.plan) + " seat plan");
+  else { const w = window.open(""); if (w) { w.document.write('<img src="' + url + '" style="width:100%" onload="print()">'); w.document.close(); } }
+};
+function download(url, name) { const a = h("a", { href: url, download: name }); document.body.append(a); a.click(); a.remove(); }
+
+/* ---------------- backup / restore ---------------- */
+function b64utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+$("#backupBtn").onclick = async () => {
+  const data = JSON.stringify({ app: "choirloft", format: 2, exported: new Date().toISOString(), locales: S.locales, members: S.members, plans: S.plans });
+  const name = "choir-loft-backup-" + todayISO() + ".json";
+  if (NATIVE) NATIVE.share(b64utf8(data), name, "application/json", "Choir Loft backup");
+  else download(URL.createObjectURL(new Blob([data], { type: "application/json" })), name);
+  S.meta.lastBackup = Date.now();
+  await DB.put("meta", S.meta);
+  renderPlans();
+  toast("Save the backup file to Google Drive or send it to yourself.", 4000);
+};
+$("#restoreBtn").onclick = () => { $("#restoreInput").value = ""; $("#restoreInput").click(); };
+$("#restoreInput").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  let data;
+  try { data = JSON.parse(await f.text()); } catch (_) { data = null; }
+  if (!data || data.app !== "choirloft" || !Array.isArray(data.members) || !Array.isArray(data.plans)) { toast("That file is not a Choir Loft backup."); return; }
+  const fresh = Plan.migrate(data, FIRST_LOCALE, uid);
+  const what = plural(fresh.locales.length, "locale") + ", " + plural(fresh.members.length, "member") + " and " + plural(fresh.plans.length, "plan");
+  const merged = Plan.merge({ locales: S.locales, members: S.members, plans: S.plans }, fresh);
+  const a = merged.added, adds = [[a.members, "member"], [a.plans, "plan"], [a.dakos, "chapel"], [a.services, "weekly service"], [a.locales, "locale"]].filter(x => x[0]).map(x => plural(x[0], x[1]));
+  const how = await new Promise(res => {
+    let pick = null;
+    modal(h("div", { class: "dlg" }, h("h2", {}, "Restore this file?"),
+      h("p", {}, "It has " + what + " (saved " + (data.exported ? new Date(data.exported).toLocaleDateString() : "?") + ")."),
+      h("p", {}, h("b", {}, "Add what's missing"), " keeps everything on this " + (NATIVE ? "device" : "browser") + " and adds " + (adds.length ? adds.join(", ") : "nothing new") + ". ",
+        h("b", {}, "Replace everything"), " makes this " + (NATIVE ? "device" : "browser") + " exactly like the file."),
+      h("div", { class: "actions" }, h("button", { class: "btn", onclick: () => closeModal() }, "Cancel"),
+        h("button", { class: "btn", style: "color:var(--danger)", onclick: () => { pick = "replace"; closeModal(); } }, "Replace everything"),
+        h("button", { class: "btn primary", disabled: !adds.length, onclick: () => { pick = "merge"; closeModal(); } }, "Add what's missing"))),
+      () => res(pick));
+  });
+  if (!how) return;
+  const next = how === "merge" ? merged.data : fresh;
+  await DB.replaceAll(next);
+  Object.assign(S, { locales: next.locales, members: next.members, plans: next.plans });
+  if (!loc() || !next.locales.some(l => l.id === S.meta.localeId)) { S.meta.localeId = next.locales[0] && next.locales[0].id; await DB.put("meta", S.meta); }
+  show("plans");
+  toast(how === "merge" ? "Added " + adds.join(", ") + "." : "Backup restored.", 4000);
+});
+
+/* ---------------- change log ----------------
+ * Written from the git history when the app is built (feat: and fix: commits, whose messages say what
+ * changed for a person), grouped by release tag. Nothing here is typed by hand. */
+/** The version this copy of the app is: the release tag it was built from, or a local build's time. */
+const versionText = () => BUILD ? (BUILD.version ? "Version " + BUILD.version : "Local build · " + BUILD.time) : "Browser preview";
+function changeLog() {
+  const list = (BUILD && BUILD.changes) || null;
+  const box = h("div", { class: "log" });
+  if (!list) box.append(h("p", {}, "The change log is filled in from the app's history when it is built; this browser preview has none."));
+  else {
+    const groups = [];
+    let cur = { title: BUILD.version ? "Version " + BUILD.version : "This build (not released yet)", date: "", items: [] };
+    groups.push(cur);
+    for (const c of list) {
+      const tag = (c.tags || [])[0];
+      if (tag) { cur = { title: "Version " + tag.replace(/^v/, ""), date: c.date, items: [] }; groups.push(cur); }
+      const m = /^(feat|fix)(\([^)]*\))?!?:\s*(.+)$/i.exec(c.text || "");
+      if (m) cur.items.push({ kind: m[1].toLowerCase() === "fix" ? "Fixed" : "New", text: m[3][0].toUpperCase() + m[3].slice(1), date: c.date });
+    }
+    for (const g of groups.filter(g => g.items.length))
+      box.append(h("h3", {}, g.title, h("small", {}, g.date ? fmtDate(g.date) : fmtDate(g.items[0].date))),
+        h("ul", {}, ...g.items.map(i => h("li", {}, h("b", {}, i.kind), i.text))));
+  }
+  modal(h("div", { class: "dlg" }, h("h2", {}, "What's new"),
+    h("p", {}, "This " + (NATIVE ? "device" : "browser") + " is running ", h("b", { style: "color:var(--ink)" }, versionText()), "."), box,
+    h("div", { class: "actions" }, h("button", { class: "btn primary", onclick: closeModal }, "Close"))));
+}
+
+/* ---------------- navigation, theme, start ---------------- */
+document.querySelectorAll("[data-back]").forEach(b => (b.onclick = () => show("plans")));
+$("#toMembers").onclick = () => show("members");
+$("#newPlan").onclick = () => newPlanDialog();
+$("#addMember").onclick = () => memberDialog(null);
+$("#localeBtn").onclick = localeMenu;
+$("#suguanBtn").onclick = () => suguanDialog();
+$("#logBtn").onclick = changeLog;
+$("#buildInfo").onclick = changeLog;
+window.appBack = () => {
+  if (CAM) { CAM.close(); return true; }
+  if (PREVIEW) { PREVIEW.close(); return true; }
+  if (closeModal()) return true;
+  if (S.pick) { S.pick = null; renderMap(); return true; }
+  if (S.view !== "plans") { show("plans"); return true; }
+  return false;
+};
+/* Theme: Auto follows the device's light/dark setting; Light or Dark overrides it for this app (saved in meta). */
+const darkQ = matchMedia("(prefers-color-scheme: dark)");
+const THEMES = { auto: "Theme: Auto", light: "Theme: Light", dark: "Theme: Dark" };
+function applyTheme() {
+  const t = THEMES[S.meta.theme] ? S.meta.theme : "auto";
+  if (t === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  $("#themeBtn").textContent = THEMES[t];
+  const dark = t === "dark" || (t === "auto" && darkQ.matches);
+  if (NATIVE && NATIVE.bars) NATIVE.bars(dark);
+}
+darkQ.addEventListener ? darkQ.addEventListener("change", applyTheme) : darkQ.addListener(applyTheme);
+$("#themeBtn").onclick = async () => {
+  const order = ["auto", "light", "dark"];
+  S.meta.theme = order[(order.indexOf(S.meta.theme || "auto") + 1) % order.length];
+  applyTheme();
+  await DB.put("meta", S.meta);
+};
+applyTheme();
+
+(async () => {
+  try {
+    await DB.open();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    const stored = { locales: await DB.all("locales"), members: await DB.all("members"), plans: await DB.all("plans") };
+    S.meta = Object.assign(S.meta, (await DB.all("meta")).find(x => x.id === "meta") || {});
+    applyTheme();
+    // Data from the first version has no locales yet: move it into one, once.
+    const data = Plan.migrate(stored, FIRST_LOCALE, uid);
+    if (JSON.stringify(data) !== JSON.stringify(stored)) await DB.replaceAll(data);
+    Object.assign(S, data);
+    if (!S.locales.length) {
+      const l = newLocale(FIRST_LOCALE);
+      S.locales.push(l); await DB.put("locales", l);
+    }
+    if (!S.locales.some(l => l.id === S.meta.localeId)) { S.meta.localeId = S.locales[0].id; await DB.put("meta", S.meta); }
+  } catch (e) {
+    toast("Storage is not available: " + e.message, 6000);
+  }
+  render();
+})();
+</script>
+</body></html>
