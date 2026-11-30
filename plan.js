@@ -497,6 +497,49 @@
     return out;
   }
 
+  /* ---------------- shared data (Firestore) ---------------- */
+  /**
+   * What changed between the last copy saved or received (`base`) and `obj`, as [path, value] pairs, where a
+   * path is an array of field names and value `undefined` means "remove the field". Keys in opt.split (plans:
+   * "seats") are compared one level deeper, so two people seating different seats at once never overwrite each
+   * other. Keys in opt.skip are never sent. Returns null when there is no base (a new document: write it whole).
+   */
+  function fieldChanges(base, obj, opt) {
+    if (!base) return null;
+    const split = (opt && opt.split) || [], skip = (opt && opt.skip) || [];
+    const same = (a, b) => stableJSON(a) === stableJSON(b);
+    const out = [];
+    for (const k of new Set([...Object.keys(base), ...Object.keys(obj)])) {
+      if (skip.includes(k) || same(base[k], obj[k])) continue;
+      const a = base[k], b = obj[k];
+      if (split.includes(k) && a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+        for (const j of new Set([...Object.keys(a), ...Object.keys(b)])) if (!same(a[j], b[j])) out.push([[k, j], b[j] === undefined ? undefined : b[j]]);
+      } else out.push([[k], b]);
+    }
+    return out;
+  }
+  /** JSON with object keys sorted, so the same data compares equal whatever order its fields arrived in. */
+  const stableJSON = v => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(j => [j, x[j]])) : x));
+  const FOREIGN_KEYS = ["name", "given", "surname", "nickname", "voice", "prkGrp", "kap", "group", "trainee", "duties", "localeId"];
+  /**
+   * A copy of every person seated in `plan` who is not a member of the plan's locale (a visiting choir, someone
+   * who moved away), so people who cannot see that other locale still see the right name, voice and Suguan row.
+   * Keeps the old copy of anyone whose member card this person cannot read.
+   */
+  function foreignFor(plan, membersById) {
+    const out = {}, old = plan.foreign || {};
+    for (const id of new Set(Object.values(plan.seats || {}))) {
+      if (id == null) continue;
+      const m = membersById[id];
+      if (m && m.localeId === plan.localeId) continue;
+      if (m) { out[id] = {}; for (const k of FOREIGN_KEYS) if (m[k] !== undefined) out[id][k] = m[k]; out[id].id = id; }
+      else if (old[id]) out[id] = old[id];
+    }
+    return out;
+  }
+  const ROLE_NAME = { owner: "Owner", editor: "Editor", viewer: "Viewer" };
+  const canEditRole = r => r === "owner" || r === "editor";
+
   /* ---------------- moving older data forward ---------------- */
   const OLD_SEAT = id => {
     let m;
@@ -563,7 +606,7 @@
   }
 
   return {
-    ORGANIST, HVO, ORG_RES, HVO_RES, RESERBA_SLOTS, REQUIRED_DUTIES, DUTY_OF, MAX_SIDE, MAX_ROW, GROUPS, inGroup, defaultDuties, loftFor, setKey, inSets, assignedIds, setMates, otherAssignments, groupOf, nextSeat, tapTarget, arrange,
+    ORGANIST, HVO, ORG_RES, HVO_RES, RESERBA_SLOTS, REQUIRED_DUTIES, DUTY_OF, MAX_SIDE, MAX_ROW, GROUPS, inGroup, defaultDuties, loftFor, setKey, inSets, assignedIds, setMates, otherAssignments, fieldChanges, stableJSON, foreignFor, ROLE_NAME, canEditRole, groupOf, nextSeat, tapTarget, arrange,
     VOICES, VOICE_NAME, KAP, DAY_NAME, DEFAULT_LOFT, normalizeVoice, cloneLoft,
     validateLoft, layout, kind, emptySeats, slotOf, problem, place, unseat, removeMember,
     warnings, sideProblems, summary, seatedIds, activeMovers,
