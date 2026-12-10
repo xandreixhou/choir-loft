@@ -539,6 +539,11 @@
   }
   const ROLE_NAME = { owner: "Owner", editor: "Editor", viewer: "Viewer" };
   const canEditRole = r => r === "owner" || r === "editor";
+  /**
+   * A locked plan can't be changed until someone unlocks it. Locked by hand (`locked: true`), or on its own
+   * once its day has passed (`today` = "YYYY-MM-DD") unless someone unlocked it since (`locked: false`).
+   */
+  const isLocked = (plan, today) => !!plan && (plan.locked === true || (plan.locked !== false && !!plan.date && plan.date < today));
 
   /* ---------------- moving older data forward ---------------- */
   const OLD_SEAT = id => {
@@ -606,7 +611,7 @@
   }
 
   return {
-    ORGANIST, HVO, ORG_RES, HVO_RES, RESERBA_SLOTS, REQUIRED_DUTIES, DUTY_OF, MAX_SIDE, MAX_ROW, GROUPS, inGroup, defaultDuties, loftFor, setKey, inSets, assignedIds, setMates, otherAssignments, fieldChanges, stableJSON, foreignFor, ROLE_NAME, canEditRole, groupOf, nextSeat, tapTarget, arrange,
+    ORGANIST, HVO, ORG_RES, HVO_RES, RESERBA_SLOTS, REQUIRED_DUTIES, DUTY_OF, MAX_SIDE, MAX_ROW, GROUPS, inGroup, defaultDuties, loftFor, setKey, inSets, assignedIds, setMates, otherAssignments, fieldChanges, stableJSON, foreignFor, ROLE_NAME, canEditRole, isLocked, groupOf, nextSeat, tapTarget, arrange,
     VOICES, VOICE_NAME, KAP, DAY_NAME, DEFAULT_LOFT, normalizeVoice, cloneLoft,
     validateLoft, layout, kind, emptySeats, slotOf, problem, place, unseat, removeMember,
     warnings, sideProblems, summary, seatedIds, activeMovers,
