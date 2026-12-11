@@ -1,1 +1,1 @@
-{"version":"2.7","code":64,"apk":"https://github.com/xandreixhou/choir-loft/releases/download/v2.7/choirloft-v2.7.apk","notes":["Fixed: On a locked plan, lifting a member towards the loft now says it's locked instead of scrolling the list","Lock a seat plan so a stray drag can't move anyone; past services lock by themselves"]}
+{"version":"2.8","code":66,"apk":"https://github.com/xandreixhou/choir-loft/releases/download/v2.8/choirloft-v2.8.apk","notes":["Watch how reminders and the Changes button work, from What's new, the reminders notice or the Changes window"]}

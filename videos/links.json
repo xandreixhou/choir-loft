@@ -1,0 +1,5 @@
+{
+  "_": "How-to videos for changes already released, keyed by the change's full commit hash. New changes use a 'Video: videos/<name>.mp4' line in their commit message instead.",
+  "423cd32c7b241181352b2ad5a1936f3d79b37961": "videos/notifications.mp4",
+  "2c342e241af3adde8f9cc536531d491bfda47190": "videos/notifications.mp4"
+}
